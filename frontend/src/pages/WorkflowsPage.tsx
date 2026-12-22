@@ -276,7 +276,8 @@ function WorkflowsList({ onNavigate }: { onNavigate: (path: string) => void }) {
               page={currentPage}
               pageCount={pageCount}
               total={filtered.length}
-              onPageChange={(next) => setPage(Math.min(Math.max(1, next), Math.max(1, pageCount)))}
+              onPageChange={(next) =>
+                setPage(Math.min(Math.max(1, next), Math.max(1, pageCount)))}
             />
           </>
         )}
@@ -449,9 +450,7 @@ function WorkflowDetail({ workflowRunId }: { workflowRunId: string }) {
                         <StatusBadge value={evidence.result_state} />
                       </td>
                       <td className="small-text">
-                        <div>
-                          {formatToolVersion(evidence.tool_name, evidence.tool_version)}
-                        </div>
+                        <div>{formatToolVersion(evidence.tool_name, evidence.tool_version)}</div>
                         <div className="muted">
                           {formatToolVersion(
                             evidence.plugin_id,

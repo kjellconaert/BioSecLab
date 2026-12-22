@@ -197,11 +197,13 @@ export function SentinelReportView({ report }: { report: SentinelReport }) {
                       <StatusBadge value={check.result_state} />
                     </td>
                     <td className="small-text">
-                      <div>
-                        {formatToolVersion(check.tool_name, check.tool_version)}
-                      </div>
+                      <div>{formatToolVersion(check.tool_name, check.tool_version)}</div>
                       <div className="muted">
-                        {formatToolVersion(check.plugin_id, check.plugin_version, 'plugin not recorded')}
+                        {formatToolVersion(
+                          check.plugin_id,
+                          check.plugin_version,
+                          'plugin not recorded',
+                        )}
                       </div>
                     </td>
                     <td className="small-text">
