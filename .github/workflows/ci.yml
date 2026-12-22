@@ -44,6 +44,9 @@ jobs:
       - name: Run backend tests
         run: uv run pytest
 
+      - name: Create data directory
+        run: mkdir -p data
+
       - name: Verify Alembic migration from empty database
         env:
           BIOSECLAB_DATABASE_URL: sqlite:///./data/ci.sqlite3
