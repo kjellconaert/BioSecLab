@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "automationDetails": {
+        "id": "bioseclab/sentinel/example-analysis-0001"
+      },
+      "properties": {
+        "bioseclab:limitations": [
+          "Example report generated from synthetic data only.",
+          "No result proves a file is safe."
+        ],
+        "bioseclab:mapping_note": "SARIF 2.1.0 mapping for compatible BioSecLab findings. Severity levels are a lossy mapping; original states and categories stay in properties. SARIF output is not a vulnerability assessment.",
+        "bioseclab:report_id": "example-analysis-0001",
+        "bioseclab:report_kind": "sentinel",
+        "bioseclab:template_version": "1.0"
+      },
+      "results": [
+        {
+          "kind": "open",
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "urn:sha256:c0ffcfbc1fe92ac8cf624d86cd0c1503a7ba0f4ca950ed1f8965f930410d50ca"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Example finding: extension disagrees with detected content. Example only. Parser disagreement or mismatches need review."
+          },
+          "partialFingerprints": {
+            "bioseclabFindingV1": "540f80f658f5d367b6a40cdc5925c52883e56a23e52f2856a7faed34912da386"
+          },
+          "properties": {
+            "bioseclab:category": "IDENTIFICATION",
+            "bioseclab:evidence_refs": [
+              "example-evidence-0001"
+            ],
+            "bioseclab:finding_id": "example-finding-0001",
+            "bioseclab:limitations": [
+              "Example data only; not a vulnerability assessment."
+            ],
+            "bioseclab:result_state": "WARNING",
+            "bioseclab:severity": "MEDIUM"
+          },
+          "ruleId": "FORMAT_EXTENSION_MISMATCH",
+          "ruleIndex": 0
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "BioSecLab",
+          "rules": [
+            {
+              "id": "FORMAT_EXTENSION_MISMATCH",
+              "properties": {
+                "bioseclab:category": "IDENTIFICATION",
+                "bioseclab:severity": "MEDIUM"
+              },
+              "shortDescription": {
+                "text": "IDENTIFICATION finding FORMAT_EXTENSION_MISMATCH"
+              }
+            }
+          ],
+          "version": "0.1.0.dev0"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

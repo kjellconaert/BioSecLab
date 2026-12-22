@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=BioSecLab
+Comment=Local defensive security workbench for synthetic bioinformatics workflows
+Exec=BioSecLab
+Icon=bioseclab
+Terminal=true
+Categories=Science;Security;
+StartupNotify=true

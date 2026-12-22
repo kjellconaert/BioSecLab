@@ -1,0 +1,73 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "tool:samtools@1.18",
+      "name": "samtools",
+      "properties": [
+        {
+          "name": "bioseclab:inventory_source",
+          "value": "workflow_assurance.tools"
+        },
+        {
+          "name": "bioseclab:inferred_from_adapter",
+          "value": "false"
+        }
+      ],
+      "type": "application",
+      "version": "1.18"
+    },
+    {
+      "bom-ref": "container:quay.io/example/samtools:1.18@c312725d65268d381a33f89e60a9b69b8fefa02ee3e4e9dfd1a639caf897ac6c",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c312725d65268d381a33f89e60a9b69b8fefa02ee3e4e9dfd1a639caf897ac6c"
+        }
+      ],
+      "name": "quay.io/example/samtools:1.18",
+      "properties": [
+        {
+          "name": "bioseclab:inventory_source",
+          "value": "workflow_assurance.containers"
+        },
+        {
+          "name": "bioseclab:pinned",
+          "value": "true"
+        }
+      ],
+      "type": "container"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "workflow:example-workflow-run-0001",
+      "name": "example/synthetic-workflow",
+      "type": "application",
+      "version": "example-revision-1"
+    },
+    "properties": [
+      {
+        "name": "bioseclab:inventory_scope",
+        "value": "imported workflow metadata only; not a complete SBOM"
+      },
+      {
+        "name": "bioseclab:limitations",
+        "value": "Absence of a component does not prove absence; no vulnerability claim."
+      }
+    ],
+    "timestamp": "2026-12-20T00:05:00+00:00",
+    "tools": {
+      "components": [
+        {
+          "name": "BioSecLab",
+          "type": "application",
+          "version": "0.1.0.dev0"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:61048de1-4f28-5834-a97d-f5bd05cea194",
+  "specVersion": "1.5",
+  "version": 1
+}

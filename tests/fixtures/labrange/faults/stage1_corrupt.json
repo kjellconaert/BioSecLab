@@ -1,0 +1,7 @@
+{
+  "corrupted": true,
+  "notice": "LABELLED FAULT VARIANT - corrupted synthetic intermediate copy.",
+  "read_count": 0,
+  "reads_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "synthetic": true
+}

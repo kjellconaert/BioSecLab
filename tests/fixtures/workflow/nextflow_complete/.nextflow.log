@@ -1,0 +1,4 @@
+Sep-01 10:00:00 [main] INFO nextflow.Nextflow - Nextflow 24.10.0
+Sep-01 10:00:01 [main] INFO nextflow.Nextflow - Launching `nf-core/demo` [serene_curie]
+Sep-01 10:00:02 [main] DEBUG nextflow.Session - password=NEXTFLOW_SECRET_LOG_PASSWORD_789
+Sep-01 10:05:00 [main] INFO nextflow.Session - Execution complete

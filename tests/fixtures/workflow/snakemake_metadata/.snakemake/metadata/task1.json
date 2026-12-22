@@ -1,0 +1,8 @@
+{
+  "rule": "samtools_sort",
+  "status": "success",
+  "returncode": 0,
+  "input": ["inputs/reads.fastq"],
+  "output": ["outputs/sorted.bam"],
+  "shellcmd": "samtools sort --password METADATA_SECRET_PASSWORD inputs/reads.fastq"
+}

@@ -1,0 +1,40 @@
+{
+  "platform": "nextflow",
+  "workflow_name": "nf-core/demo",
+  "source_revision": "abc1234def5678",
+  "exit_status": 0,
+  "started_at": "2026-01-02T03:04:05Z",
+  "completed_at": "2026-01-02T04:05:06Z",
+  "params": {
+    "input": "reads.fastq",
+    "threshold": 5,
+    "password": "NEXTFLOW_SECRET_PASSWORD_123"
+  },
+  "config": {
+    "process": {
+      "container": "quay.io/biocontainers/samtools:1.18--h50ea8bc_1"
+    },
+    "api_key": "NEXTFLOW_SECRET_API_KEY_456"
+  },
+  "tools": {
+    "samtools": "1.18"
+  },
+  "containers": [
+    {
+      "reference": "quay.io/biocontainers/samtools:1.18--h50ea8bc_1@sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "digest": "1111111111111111111111111111111111111111111111111111111111111111"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "task1",
+      "name": "SAMTOOLS_SORT",
+      "status": "COMPLETED",
+      "exit_status": 0,
+      "tool": "samtools",
+      "container": "quay.io/biocontainers/samtools:1.18--h50ea8bc_1",
+      "inputs": ["inputs/reads.fastq"],
+      "outputs": ["outputs/result.vcf"]
+    }
+  ]
+}

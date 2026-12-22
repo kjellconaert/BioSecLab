@@ -1,0 +1,20 @@
+{
+  "platform": "snakemake",
+  "workflow_name": "snakemake-demo",
+  "source_revision": "def5678abc123",
+  "exit_status": 0,
+  "started_at": "2026-01-03T05:06:07Z",
+  "completed_at": "2026-01-03T06:07:08Z",
+  "tasks": [
+    {
+      "task_id": "align1",
+      "name": "align",
+      "status": "success",
+      "exit_status": 0,
+      "tool": "samtools",
+      "container": "quay.io/biocontainers/samtools:1.18--h50ea8bc_1",
+      "inputs": ["inputs/reads.fastq"],
+      "outputs": ["outputs/aligned.bam"]
+    }
+  ]
+}

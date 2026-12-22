@@ -1,0 +1,85 @@
+"""Pipeline Chaos Lab: deterministic bounded fault experiments on disposable synthetic copies."""
+
+from bioseclab.modules.chaos_lab.errors import (
+    ChaosError,
+    ChaosExecutionError,
+    ChaosKillSwitchActiveError,
+    ChaosScenarioNotFoundError,
+    ChaosTargetError,
+)
+from bioseclab.modules.chaos_lab.kill_switch import ChaosKillSwitch
+from bioseclab.modules.chaos_lab.models import (
+    CHAOS_DEFAULT_SEED,
+    CHAOS_LIMITATIONS,
+    CHAOS_NOTICE,
+    CHAOS_PLUGIN_PREFIX,
+    CHAOS_PLUGIN_VERSION,
+    CHAOS_REPORT_SCHEMA_VERSION,
+    CHAOS_SCENARIO_CONTRACT_VERSION,
+    CHAOS_TARGET_ID,
+    ExecutionEnvironment,
+    ExperimentReport,
+    ExperimentRequest,
+    KillSwitchState,
+    RecoveryBehaviour,
+    ResourceUsage,
+    RunObservation,
+    ScenarioDefinition,
+    ScenarioExpectation,
+    ScenarioMutation,
+    TargetDescriptor,
+)
+from bioseclab.modules.chaos_lab.plugins import (
+    build_chaos_plugin_descriptor,
+    register_chaos_plugins,
+)
+from bioseclab.modules.chaos_lab.scenarios import (
+    BUILTIN_SCENARIO_CLASSES,
+    BuiltinScenario,
+    ScenarioContext,
+    ScenarioRegistry,
+    build_builtin_scenario_registry,
+)
+from bioseclab.modules.chaos_lab.service import (
+    CHAOS_CHILD_JOB_TYPE,
+    CHAOS_EXPERIMENT_JOB_TYPE,
+    ChaosLabService,
+)
+
+__all__ = [
+    "BUILTIN_SCENARIO_CLASSES",
+    "CHAOS_CHILD_JOB_TYPE",
+    "CHAOS_DEFAULT_SEED",
+    "CHAOS_EXPERIMENT_JOB_TYPE",
+    "CHAOS_LIMITATIONS",
+    "CHAOS_NOTICE",
+    "CHAOS_PLUGIN_PREFIX",
+    "CHAOS_PLUGIN_VERSION",
+    "CHAOS_REPORT_SCHEMA_VERSION",
+    "CHAOS_SCENARIO_CONTRACT_VERSION",
+    "CHAOS_TARGET_ID",
+    "BuiltinScenario",
+    "ChaosError",
+    "ChaosExecutionError",
+    "ChaosKillSwitch",
+    "ChaosKillSwitchActiveError",
+    "ChaosLabService",
+    "ChaosScenarioNotFoundError",
+    "ChaosTargetError",
+    "ExecutionEnvironment",
+    "ExperimentReport",
+    "ExperimentRequest",
+    "KillSwitchState",
+    "RecoveryBehaviour",
+    "ResourceUsage",
+    "RunObservation",
+    "ScenarioContext",
+    "ScenarioDefinition",
+    "ScenarioExpectation",
+    "ScenarioMutation",
+    "ScenarioRegistry",
+    "TargetDescriptor",
+    "build_builtin_scenario_registry",
+    "build_chaos_plugin_descriptor",
+    "register_chaos_plugins",
+]

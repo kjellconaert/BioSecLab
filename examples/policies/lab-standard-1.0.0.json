@@ -1,0 +1,92 @@
+{
+  "policy_schema_version": "1.0",
+  "policy_id": "lab-standard",
+  "version": "1.0.0",
+  "description": "Example local laboratory intake policy for synthetic demos. Requires Sentinel built-in identification and format validation evidence, rejects failed findings, requires review for unresolved or errored findings, and warns when optional external or workflow checks were not run. Load with BIOSECLAB_GATE_POLICY_DIR=./examples/policies.",
+  "rules": [
+    {
+      "rule_id": "identification-mandatory",
+      "kind": "evidence_required",
+      "description": "Built-in Sentinel identification evidence must be present and pass.",
+      "plugin_ids": ["bioseclab.sentinel"],
+      "check_name_patterns": ["sentinel.identification"],
+      "allowed_states": ["PASS"],
+      "mandatory": true,
+      "outcome": "NEEDS_REVIEW",
+      "on_missing": "NEEDS_REVIEW",
+      "on_error": "NEEDS_REVIEW",
+      "on_not_run": "NEEDS_REVIEW",
+      "on_failure": "NEEDS_REVIEW"
+    },
+    {
+      "rule_id": "format-structure-mandatory",
+      "kind": "evidence_required",
+      "description": "Format structure validation must pass or warn for supported formats.",
+      "plugin_ids": ["bioseclab.sentinel"],
+      "check_name_patterns": ["format.*.structure"],
+      "allowed_states": ["PASS", "WARNING"],
+      "mandatory": true,
+      "outcome": "NEEDS_REVIEW",
+      "on_missing": "NEEDS_REVIEW",
+      "on_error": "NEEDS_REVIEW",
+      "on_not_run": "NEEDS_REVIEW",
+      "on_failure": "REJECT"
+    },
+    {
+      "rule_id": "reject-failed-findings",
+      "kind": "findings_match",
+      "description": "Any FAIL finding rejects the artifact.",
+      "match_states": ["FAIL"],
+      "mandatory": true,
+      "outcome": "REJECT",
+      "on_failure": "REJECT",
+      "on_error": "NEEDS_REVIEW",
+      "on_not_run": "NEEDS_REVIEW"
+    },
+    {
+      "rule_id": "review-unresolved-findings",
+      "kind": "findings_match",
+      "description": "NEEDS_REVIEW and ERROR findings require human review.",
+      "match_states": ["NEEDS_REVIEW", "ERROR"],
+      "mandatory": false,
+      "outcome": "NEEDS_REVIEW",
+      "on_failure": "NEEDS_REVIEW",
+      "on_error": "NEEDS_REVIEW",
+      "on_not_run": "NEEDS_REVIEW"
+    },
+    {
+      "rule_id": "warn-not-run-findings",
+      "kind": "findings_match",
+      "description": "Not-run optional or external checks produce a warning, not a pass.",
+      "match_states": ["NOT_RUN"],
+      "mandatory": false,
+      "outcome": "WARNING",
+      "on_failure": "WARNING",
+      "on_error": "WARNING",
+      "on_not_run": "WARNING"
+    },
+    {
+      "rule_id": "warn-warning-findings",
+      "kind": "findings_match",
+      "description": "Warning findings produce a warning outcome.",
+      "match_states": ["WARNING"],
+      "mandatory": false,
+      "outcome": "WARNING",
+      "on_failure": "WARNING"
+    },
+    {
+      "rule_id": "workflow-context-optional",
+      "kind": "evidence_required",
+      "description": "Workflow Assurance evidence is optional context for intake.",
+      "plugin_ids": ["bioseclab.workflow-assurance"],
+      "check_name_patterns": ["workflow.import"],
+      "allowed_states": ["PASS"],
+      "mandatory": false,
+      "outcome": "WARNING",
+      "on_missing": "PASS",
+      "on_error": "WARNING",
+      "on_not_run": "WARNING",
+      "on_failure": "WARNING"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "include_artifact": {
+      "default": false,
+      "title": "Include Artifact",
+      "type": "boolean"
+    },
+    "include_html": {
+      "default": true,
+      "title": "Include Html",
+      "type": "boolean"
+    },
+    "report_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Report Id",
+      "type": "string"
+    },
+    "report_kind": {
+      "enum": [
+        "sentinel",
+        "parser_comparison",
+        "workflow",
+        "chaos",
+        "gate"
+      ],
+      "title": "Report Kind",
+      "type": "string"
+    },
+    "sign": {
+      "default": false,
+      "title": "Sign",
+      "type": "boolean"
+    },
+    "standards": {
+      "items": {
+        "enum": [
+          "cyclonedx",
+          "spdx",
+          "in-toto",
+          "ro-crate",
+          "sarif"
+        ],
+        "type": "string"
+      },
+      "title": "Standards",
+      "type": "array"
+    }
+  },
+  "required": [
+    "report_kind",
+    "report_id"
+  ],
+  "title": "BundleRequest",
+  "type": "object"
+}

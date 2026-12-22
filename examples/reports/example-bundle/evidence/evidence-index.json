@@ -1,0 +1,22 @@
+{
+  "entries": [
+    {
+      "check_name": "workflow.import",
+      "evidence_id": "example-evidence-0001",
+      "plugin_id": "bioseclab.workflow-assurance",
+      "plugin_version": "0.1.0",
+      "result_state": "PASS",
+      "source": "report_payload",
+      "tool_name": null,
+      "tool_version": null
+    }
+  ],
+  "evidence_refs": [
+    "example-evidence-0001"
+  ],
+  "index_type": "bioseclab.evidence_index",
+  "note": "Evidence references identify records in the source system. This index lists identifiers, states, and tool identity, not full evidence records or database rows.",
+  "report_id": "example-workflow-run-0001",
+  "report_kind": "workflow",
+  "schema_version": "1.0"
+}

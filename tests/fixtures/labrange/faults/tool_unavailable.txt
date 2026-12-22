@@ -1,0 +1,5 @@
+LABELLED SYNTHETIC FAULT VARIANT
+Fault: synthetic aligner tool unavailable in the isolated execution environment.
+Action: withhold synthetic_aligner.py from a disposable copy.
+Expected observation: nonzero exit with TOOL_UNAVAILABLE and no outputs.
+Cleanup: delete the disposable workspace; never edit the fixture catalogue.

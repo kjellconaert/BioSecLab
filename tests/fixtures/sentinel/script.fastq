@@ -1,0 +1,2 @@
+#!/bin/sh
+echo "synthetic script fixture; must never be executed during intake"

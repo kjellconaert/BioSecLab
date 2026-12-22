@@ -1,0 +1,240 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  UV_VERSION: "0.14.0"
+  BUN_VERSION: "1.4.2"
+
+jobs:
+  verify:
+    name: Verify source
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install uv
+        run: python -m pip install uv==${{ env.UV_VERSION }}
+
+      - name: Install locked dependencies
+        run: uv sync --frozen
+
+      - name: Lint and format check
+        run: |
+          uv run ruff check backend tests migrations scripts
+          uv run ruff format --check backend tests migrations scripts
+
+      - name: Type check with mypy
+        run: uv run mypy
+
+      - name: Run backend tests
+        run: uv run pytest
+
+      - name: Check SBOM and third-party notices are current
+        run: uv run python scripts/generate_sbom.py --check
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+
+      - name: Frontend checks, tests, and build
+        working-directory: frontend
+        run: |
+          bun install --frozen-lockfile
+          bun run lint
+          bun run typecheck
+          bun run format:check
+          bun run test
+          bun run build
+
+  windows-x64:
+    name: Windows x64 portable package
+    runs-on: windows-latest
+    needs: verify
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install uv
+        run: python -m pip install uv==${{ env.UV_VERSION }}
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+
+      - name: Set up MSVC build tools
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Build portable package
+        shell: pwsh
+        run: ./packaging/windows/build-portable.ps1
+
+      - name: Upload portable package
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: release/windows/BioSecLab-*-windows-x64-portable.zip
+          if-no-files-found: error
+
+  macos:
+    name: macOS ${{ matrix.arch }} app
+    runs-on: ${{ matrix.runner }}
+    needs: verify
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x86_64
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: false
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+
+      - name: Build app bundle and disk image
+        run: bash packaging/macos/build-app.sh --output-dir staging
+
+      - name: Validate the app bundle
+        run: |
+          plutil -lint "staging/BioSecLab.app/Contents/Info.plist"
+          codesign --verify --deep --strict "staging/BioSecLab.app"
+
+      - name: Smoke test the built app
+        run: |
+          "staging/BioSecLab.app/Contents/MacOS/BioSecLab" --no-browser --port 8765 &
+          app_pid=$!
+          ok=0
+          for _ in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8765/api/v1/health -o health.json; then
+              ok=1
+              break
+            fi
+            sleep 0.5
+          done
+          cat health.json || true
+          kill "$app_pid" 2>/dev/null || true
+          wait "$app_pid" 2>/dev/null || true
+          test "$ok" = "1"
+          grep -q '"status":"ok"' health.json
+
+      - name: Upload macOS package
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-${{ matrix.arch }}
+          path: |
+            staging/BioSecLab-*-macos-*.zip
+            staging/BioSecLab-*-macos-*.dmg
+            staging/README-MACOS.txt
+            staging/SHA256SUMS.txt
+          if-no-files-found: error
+
+  linux-x86_64:
+    name: Linux x86_64 AppImage
+    runs-on: ubuntu-24.04
+    needs: verify
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: false
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+
+      - name: Build AppImage
+        run: sh packaging/linux/build-appimage.sh --output-dir staging
+
+      - name: Smoke test the AppImage (extract and run)
+        run: |
+          chmod +x staging/BioSecLab-*-x86_64.AppImage
+          APPIMAGE_EXTRACT_AND_RUN=1 staging/BioSecLab-*-x86_64.AppImage --no-browser --port 8766 &
+          ok=0
+          for _ in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:8766/api/v1/health -o health.json; then
+              ok=1
+              break
+            fi
+            sleep 0.5
+          done
+          cat health.json || true
+          pkill -f "bioseclab launch" 2>/dev/null || true
+          test "$ok" = "1"
+          grep -q '"status":"ok"' health.json
+
+      - name: Upload AppImage
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-x86_64
+          path: staging/BioSecLab-*-x86_64.AppImage*
+          if-no-files-found: error
+
+  publish:
+    name: Publish GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    needs: [windows-x64, macos, linux-x86_64]
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Collect release assets and checksums
+        run: |
+          mkdir -p release-assets
+          find artifacts -type f ! -name SHA256SUMS.txt -exec cp {} release-assets/ \;
+          version="${GITHUB_REF_NAME#v}"
+          git archive --format=zip --prefix="BioSecLab-${version}/" -o "release-assets/BioSecLab-${version}-source.zip" HEAD
+          cp "release/sbom/bioseclab-${version}.cdx.json" release-assets/ 2>/dev/null || true
+          cp THIRD_PARTY_NOTICES.md release-assets/ 2>/dev/null || true
+          (cd release-assets && sha256sum * > SHA256SUMS.txt)
+          ls -la release-assets
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release-assets/*
+          generate_release_notes: true
+          prerelease: ${{ contains(github.ref_name, 'rc') || contains(github.ref_name, '-') }}

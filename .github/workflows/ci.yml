@@ -1,0 +1,137 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend checks and tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install uv
+        run: python -m pip install uv==0.14.0
+
+      - name: Install locked dependencies
+        run: uv sync --frozen
+
+      - name: Lint with Ruff
+        run: uv run ruff check backend tests migrations
+
+      - name: Check Ruff formatting
+        run: uv run ruff format --check backend tests migrations scripts
+
+      - name: Lint scripts
+        run: uv run ruff check scripts
+
+      - name: Type check with mypy
+        run: uv run mypy
+
+      - name: Run backend tests
+        run: uv run pytest
+
+      - name: Verify Alembic migration from empty database
+        env:
+          BIOSECLAB_DATABASE_URL: sqlite:///./data/ci.sqlite3
+        run: uv run alembic upgrade head
+
+      - name: Validate report examples without BioSecLab imports
+        run: python3 -I examples/reports/validate_examples.py
+
+      - name: Verify offline report bundle example
+        run: uv run bioseclab report verify-bundle examples/reports/example-bundle
+
+      - name: Run offline synthetic demo
+        run: uv run bioseclab demo --output-dir ./data/ci-demo
+
+      - name: Check SBOM and third-party notices are current
+        run: uv run python scripts/generate_sbom.py --check
+
+      - name: Build wheel and source distribution
+        run: uv build
+
+  frontend:
+    name: Frontend checks, tests, and build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.2"
+
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Lint
+        run: bun run lint
+
+      - name: Type check
+        run: bun run typecheck
+
+      - name: Check formatting
+        run: bun run format:check
+
+      - name: Run frontend tests
+        run: bun run test
+
+      - name: Build frontend
+        run: bun run build
+
+  macos:
+    name: macOS app smoke test
+    runs-on: macos-15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.14.0"
+          enable-cache: false
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.2"
+
+      - name: Build app bundle
+        run: bash packaging/macos/build-app.sh --output-dir staging
+
+      - name: Validate and smoke test the app bundle
+        run: |
+          plutil -lint "staging/BioSecLab.app/Contents/Info.plist"
+          codesign --verify --deep --strict "staging/BioSecLab.app"
+          "staging/BioSecLab.app/Contents/MacOS/BioSecLab" --no-browser --port 8765 &
+          app_pid=$!
+          ok=0
+          for _ in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8765/api/v1/health -o health.json; then
+              ok=1
+              break
+            fi
+            sleep 0.5
+          done
+          cat health.json || true
+          kill "$app_pid" 2>/dev/null || true
+          wait "$app_pid" 2>/dev/null || true
+          test "$ok" = "1"
+          grep -q '"status":"ok"' health.json

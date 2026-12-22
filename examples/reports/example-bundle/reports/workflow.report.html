@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src &#x27;none&#x27;; base-uri &#x27;none&#x27;">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BioSecLab workflow report - example-workflow-run-0001</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:2rem;line-height:1.45;color:#182026;background:#fff;}
+h1,h2,h3{line-height:1.2;} table{border-collapse:collapse;width:100%;margin:1rem 0;}
+th,td{border:1px solid #c7d0d9;padding:.45rem;text-align:left;vertical-align:top;
+font-size:.9rem;word-break:break-word;} th{background:#eef2f6;}
+.kv th{width:24%;} .scroll{overflow-x:auto;} table.nested td table{margin:.25rem 0;}
+.status{display:inline-block;padding:.1rem .45rem;border:1px solid #556;
+border-radius:.25rem;font-weight:600;font-size:.8rem;}
+.notice{border-left:5px solid #9a6700;background:#fff8e5;padding:.75rem 1rem;}
+.muted{color:#52606d;font-size:.9rem;} code{background:#eef2f6;padding:.1rem .25rem;}
+pre.text{white-space:pre-wrap;word-break:break-word;background:#eef2f6;
+padding:.5rem;margin:0;font-size:.82rem;}
+ul{margin:.25rem 0;padding-left:1.25rem;}
+</style>
+</head>
+<body>
+<h1>BioSecLab Workflow Report</h1>
+<p class="notice">Selected checks and policy outcomes do not prove that a file, workflow, or package is safe, scientifically correct, or compliant. A valid signature authenticates a key relationship under a trust model only.</p>
+<p><strong>Result state:</strong> <span class="status status-pass">PASS</span></p>
+<h2>Report metadata</h2>
+<table class="kv"><tbody>
+<tr><th>Report kind</th><td>workflow</td></tr>
+<tr><th>Report ID</th><td><code>example-workflow-run-0001</code></td></tr>
+<tr><th>Envelope schema version</th><td>1.0</td></tr>
+<tr><th>Template version</th><td>1.0</td></tr>
+<tr><th>Source schema version</th><td>1.0</td></tr>
+<tr><th>Generated at (evidence time)</th><td>2026-12-20T00:05:00+00:00</td></tr>
+<tr><th>Payload digest (SHA-256)</th><td><code>41a892cc88655fb903d71c489de0db4d7fb0ac8aabe6571e1587908983cccc38</code></td></tr>
+</tbody></table>
+<h2>Limitations</h2><ul>
+<li>Example report generated from synthetic data only.</li>
+<li>Imported provenance fields do not demonstrate reproducibility.</li>
+</ul>
+<h2>Artifacts and digests</h2>
+<div class="scroll"><table><thead><tr><th>Role</th><th>Artifact ID</th><th>Name</th><th>SHA-256</th><th>Size (bytes)</th><th>Formats</th></tr></thead><tbody>
+<tr><td>input</td><td><code>none</code></td><td>reads.fastq</td><td><code>c0ffcfbc1fe92ac8cf624d86cd0c1503a7ba0f4ca950ed1f8965f930410d50ca</code></td><td>64</td><td>unknown</td></tr>
+<tr><td>output</td><td><code>none</code></td><td>summary.json</td><td><code>fb204ebb7d0eb744067bebdad4d1461e85bace0e08b1ff6160f24cf94f22ed83</code></td><td>32</td><td>unknown</td></tr>
+<tr><td>reference</td><td><code>none</code></td><td>references/genome.fa</td><td><code>e3339bfb9b9dacb8c362b62ad9c2e4ab1458fe128e1ba5478a0c3ad66d482f9e</code></td><td>128</td><td>unknown</td></tr>
+<tr><td>workflow_definition</td><td><code>none</code></td><td>main.nf</td><td><code>1567f6b79202fb7422301a092f8651c6b340498d29288467d1527b7ce1e9a0d6</code></td><td>48</td><td>unknown</td></tr>
+<tr><td>container</td><td><code>none</code></td><td>quay.io/example/samtools:1.18</td><td><code>c312725d65268d381a33f89e60a9b69b8fefa02ee3e4e9dfd1a639caf897ac6c</code></td><td>unknown</td><td>unknown</td></tr>
+</tbody></table></div>
+<h2>Tool and plugin versions</h2>
+<table><thead><tr><th>Kind</th><th>Identifier</th><th>Version</th></tr></thead><tbody>
+<tr><td>generator</td><td><code>bioseclab</code></td><td>0.1.0.dev0</td></tr>
+<tr><td>plugin</td><td><code>bioseclab.workflow-assurance</code></td><td>0.1.0</td></tr>
+<tr><td>tool</td><td><code>samtools</code></td><td>1.18</td></tr>
+</tbody></table>
+<h2>Configuration and policy versions</h2>
+<table><thead><tr><th>Kind</th><th>Identifier</th><th>Version</th><th>Fingerprint</th></tr></thead><tbody>
+<tr><td>report_schema</td><td><code>workflow</code></td><td>1.0</td><td><code>none</code></td></tr>
+<tr><td>template</td><td><code>bioseclab.report_template</code></td><td>1.0</td><td><code>none</code></td></tr>
+<tr><td>workflow_configuration</td><td><code>example/synthetic-workflow</code></td><td>example-revision-1</td><td><code>776202cb9fdc3914b95dab8a3596f8810b887bed6e570c610bd42013ce04074b</code></td></tr>
+<tr><td>workflow_parameters</td><td><code>example/synthetic-workflow</code></td><td>redacted_fingerprint</td><td><code>536293274fcc36b8287b0143a4724d64d8085344945ce674482f14d5fe29c2bb</code></td></tr>
+</tbody></table>
+<h2>Timestamps</h2>
+<table class="kv"><tbody>
+<tr><th>report_generated_at</th><td>2026-12-20T00:05:00+00:00</td></tr>
+<tr><th>workflow_started_at</th><td>2026-12-20T00:00:00+00:00</td></tr>
+<tr><th>workflow_completed_at</th><td>2026-12-20T00:04:00+00:00</td></tr>
+<tr><th>workflow_imported_at</th><td>2026-12-20T00:05:00+00:00</td></tr>
+</tbody></table>
+<h2>Evidence references</h2>
+<ul>
+<li><code>example-evidence-0001</code></li>
+</ul>
+<h2>Redaction</h2>
+<table class="kv"><tbody>
+<tr><th>policy_version</th><td>1.0</td></tr>
+<tr><th>secrets</th><td>yes</td></tr>
+<tr><th>sample_ids</th><td>yes</td></tr>
+<tr><th>sensitive_metadata</th><td>yes</td></tr>
+<tr><th>host_paths</th><td>yes</td></tr>
+<tr><th>environment</th><td>yes</td></tr>
+<tr><th>custom_pattern_count</th><td>0</td></tr>
+<tr><th>note</th><td><pre class="text">Report text, metadata, manifests, and generated standard files are redacted with the configured policy. Original artifact bytes included on explicit request are copied unchanged and are not redacted.</pre></td></tr>
+</tbody></table>
+<h2>Report content</h2>
+<h3>schema_version</h3>
+1.0
+<h3>report_type</h3>
+workflow_assurance
+<h3>generated_at</h3>
+2026-12-20T00:05:00Z
+<h3>workflow_run</h3>
+<table class="kv"><tbody><tr><th>schema_version</th><td>1.0</td></tr><tr><th>workflow_run_id</th><td>example-workflow-run-0001</td></tr><tr><th>platform</th><td>nextflow</td></tr><tr><th>workflow_name</th><td>example/synthetic-workflow</td></tr><tr><th>source_revision</th><td>example-revision-1</td></tr><tr><th>config_fingerprint</th><td>776202cb9fdc3914b95dab8a3596f8810b887bed6e570c610bd42013ce04074b</td></tr><tr><th>parameter_fingerprint</th><td>536293274fcc36b8287b0143a4724d64d8085344945ce674482f14d5fe29c2bb</td></tr><tr><th>exit_status</th><td>0</td></tr><tr><th>started_at</th><td>2026-12-20T00:00:00Z</td></tr><tr><th>completed_at</th><td>2026-12-20T00:04:00Z</td></tr><tr><th>imported_at</th><td>2026-12-20T00:05:00Z</td></tr><tr><th>input_artifact_digests</th><td><ul><li>c0ffcfbc1fe92ac8cf624d86cd0c1503a7ba0f4ca950ed1f8965f930410d50ca</li></ul></td></tr><tr><th>output_artifact_digests</th><td><ul><li>fb204ebb7d0eb744067bebdad4d1461e85bace0e08b1ff6160f24cf94f22ed83</li></ul></td></tr><tr><th>missing_fields</th><td><span class="muted">none</span></td></tr><tr><th>metadata</th><td><table class="kv"><tbody><tr><th>tools</th><td><div class="scroll"><table class="nested"><thead><tr><th>name</th><th>version</th><th>source</th><th>inferred</th></tr></thead><tbody><tr><td>samtools</td><td>1.18</td><td>run-metadata.json</td><td>no</td></tr></tbody></table></div></td></tr><tr><th>containers</th><td><div class="scroll"><table class="nested"><thead><tr><th>reference</th><th>tag</th><th>digest</th><th>pinned</th><th>source</th></tr></thead><tbody><tr><td>quay.io/example/samtools:1.18</td><td>1.18</td><td>c312725d65268d381a33f89e60a9b69b8fefa02ee3e4e9dfd1a639caf897ac6c</td><td>yes</td><td>run-metadata.json</td></tr></tbody></table></div></td></tr><tr><th>references</th><td><div class="scroll"><table class="nested"><thead><tr><th>name</th><th>sha256</th><th>size_bytes</th><th>source</th><th>inferred</th></tr></thead><tbody><tr><td>references/genome.fa</td><td>e3339bfb9b9dacb8c362b62ad9c2e4ab1458fe128e1ba5478a0c3ad66d482f9e</td><td>128</td><td>run-metadata.json</td><td>no</td></tr></tbody></table></div></td></tr><tr><th>tasks</th><td><div class="scroll"><table class="nested"><thead><tr><th>task_id</th><th>name</th><th>status</th><th>exit_status</th><th>tool</th><th>inputs</th><th>outputs</th></tr></thead><tbody><tr><td>task1</td><td>EXAMPLE_TASK</td><td>COMPLETED</td><td>0</td><td>samtools</td><td><div class="scroll"><table class="nested"><thead><tr><th>name</th><th>sha256</th><th>size_bytes</th><th>direction</th><th>source</th></tr></thead><tbody><tr><td>reads.fastq</td><td>c0ffcfbc1fe92ac8cf624d86cd0c1503a7ba0f4ca950ed1f8965f930410d50ca</td><td>64</td><td>input</td><td>run-metadata.json</td></tr></tbody></table></div></td><td><div class="scroll"><table class="nested"><thead><tr><th>name</th><th>sha256</th><th>size_bytes</th><th>direction</th><th>source</th></tr></thead><tbody><tr><td>summary.json</td><td>fb204ebb7d0eb744067bebdad4d1461e85bace0e08b1ff6160f24cf94f22ed83</td><td>32</td><td>output</td><td>run-metadata.json</td></tr></tbody></table></div></td></tr></tbody></table></div></td></tr><tr><th>workflow_definition</th><td><table class="kv"><tbody><tr><th>name</th><td>example/synthetic-workflow</td></tr><tr><th>revision</th><td>example-revision-1</td></tr><tr><th>platform</th><td>nextflow</td></tr><tr><th>files</th><td><div class="scroll"><table class="nested"><thead><tr><th>path</th><th>sha256</th><th>size_bytes</th></tr></thead><tbody><tr><td>main.nf</td><td>1567f6b79202fb7422301a092f8651c6b340498d29288467d1527b7ce1e9a0d6</td><td>48</td></tr></tbody></table></div></td></tr></tbody></table></td></tr><tr><th>reproducibility_status</th><td>NOT_ASSESSED</td></tr></tbody></table></td></tr></tbody></table>
+<h3>evidence</h3>
+<div class="scroll"><table class="nested"><thead><tr><th>schema_version</th><th>evidence_id</th><th>workflow_run_id</th><th>check_name</th><th>plugin_id</th><th>plugin_version</th><th>result_state</th><th>configuration</th><th>created_at</th></tr></thead><tbody><tr><td>1.0</td><td>example-evidence-0001</td><td>example-workflow-run-0001</td><td>workflow.import</td><td>bioseclab.workflow-assurance</td><td>0.1.0</td><td>PASS</td><td><table class="kv"><tbody><tr><th>adapter</th><td>nextflow:read_only</td></tr></tbody></table></td><td>2026-12-20T00:05:00Z</td></tr></tbody></table></div>
+<h3>nodes</h3>
+<span class="muted">none</span>
+<h3>edges</h3>
+<span class="muted">none</span>
+<h3>missing_fields</h3>
+<span class="muted">none</span>
+<h3>inferred_fields</h3>
+<span class="muted">none</span>
+<h3>inferred_edge_count</h3>
+0
+<h3>result_state</h3>
+PASS
+<h3>reproducibility_status</h3>
+NOT_ASSESSED
+<h3>reproducibility_statement</h3>
+Imported provenance fields do not demonstrate reproducibility.
+<h3>limitations</h3>
+<ul><li>Example report generated from synthetic data only.</li><li>Imported provenance fields do not demonstrate reproducibility.</li></ul>
+<h2>Report notes</h2>
+<p>This HTML file is a readable rendering of the versioned JSON report envelope. The JSON envelope is the source of truth. Integrity, format validity, scientific plausibility, and security findings are separate categories and are not interchangeable.</p>
+<p>Selected checks and policy outcomes do not prove that content is safe, scientifically correct, or compliant. A valid signature does not prove content is benign or correct.</p>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "gc_fraction": 0.463542,
+  "mean_quality": 40.0,
+  "notice": "SYNTHETIC INTERMEDIATE ONLY - computed from fixed LabRange inputs.",
+  "read_count": 24,
+  "reads_sha256": "67c2afad5a20696eb44aca01132d71c5fa885b971cae2d227742a90afdc469b8",
+  "reference_sha256": "b814d266edc30730e0531c960bd67eeff024b4feb3d46983aa44748c1d34f133",
+  "sample_count": 6,
+  "synthetic": true,
+  "total_bases": 768
+}

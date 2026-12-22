@@ -1,0 +1,5 @@
+LABELLED SYNTHETIC FAULT VARIANT
+Fault: unavailable test reference.
+Action: withhold reference.fasta from a disposable copy.
+Expected observation: nonzero exit with MISSING_REFERENCE and no outputs.
+Cleanup: delete the disposable workspace; never edit the fixture catalogue.

@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "plugin_id": "example-file-validator",
+  "version": "1.0.0",
+  "contract_version": "1.0",
+  "capabilities": ["validator"],
+  "supported_formats": ["FASTQ"],
+  "supported_tools": ["example-validator"],
+  "input_schema": "bioseclab.example.input/1.0",
+  "output_schema": "bioseclab.example.output/1.0",
+  "execution": {
+    "kind": "executable",
+    "executable": "example-validator",
+    "executable_digest": null,
+    "container_image": null,
+    "container_digest": null
+  },
+  "permissions": ["filesystem_read"],
+  "network_required": false,
+  "resource_limits": {
+    "timeout_seconds": 30,
+    "cpu_count": 1,
+    "memory_mb": 256,
+    "pids_limit": 32,
+    "max_output_bytes": 1048576
+  },
+  "trust_level": "local",
+  "provenance": {
+    "source_repository": "https://example.invalid/bioseclab-example-plugin",
+    "release_id": "1.0.0"
+  }
+}

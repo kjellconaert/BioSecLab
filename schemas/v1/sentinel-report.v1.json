@@ -1,0 +1,911 @@
+{
+  "$defs": {
+    "ArchiveEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "compressed_size_bytes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Compressed Size Bytes"
+        },
+        "depth": {
+          "default": 1,
+          "title": "Depth",
+          "type": "integer"
+        },
+        "issues": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Issues",
+          "type": "array"
+        },
+        "kind": {
+          "default": "file",
+          "title": "Kind",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "size_bytes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size Bytes"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "ArchiveEntry",
+      "type": "object"
+    },
+    "ArchiveInspectionResult": {
+      "additionalProperties": false,
+      "properties": {
+        "archive_kind": {
+          "title": "Archive Kind",
+          "type": "string"
+        },
+        "bounded": {
+          "default": true,
+          "title": "Bounded",
+          "type": "boolean"
+        },
+        "entries": {
+          "items": {
+            "$ref": "#/$defs/ArchiveEntry"
+          },
+          "title": "Entries",
+          "type": "array"
+        },
+        "entries_inspected": {
+          "default": 0,
+          "title": "Entries Inspected",
+          "type": "integer"
+        },
+        "entries_total": {
+          "default": 0,
+          "title": "Entries Total",
+          "type": "integer"
+        },
+        "is_archive": {
+          "default": true,
+          "title": "Is Archive",
+          "type": "boolean"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/ArchiveIssue"
+          },
+          "title": "Issues",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "max_compression_ratio": {
+          "default": 0.0,
+          "title": "Max Compression Ratio",
+          "type": "number"
+        },
+        "max_depth": {
+          "default": 0,
+          "title": "Max Depth",
+          "type": "integer"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/ResultState"
+        },
+        "total_uncompressed_bytes": {
+          "default": 0,
+          "title": "Total Uncompressed Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "archive_kind",
+        "status"
+      ],
+      "title": "ArchiveInspectionResult",
+      "type": "object"
+    },
+    "ArchiveIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "$ref": "#/$defs/FindingCategory",
+          "default": "SECURITY"
+        },
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "entry_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entry Path"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "status": {
+          "$ref": "#/$defs/ResultState"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "status",
+        "message"
+      ],
+      "title": "ArchiveIssue",
+      "type": "object"
+    },
+    "CheckSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "default": "EXECUTION",
+          "title": "Category",
+          "type": "string"
+        },
+        "check_name": {
+          "title": "Check Name",
+          "type": "string"
+        },
+        "configuration": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Configuration",
+          "type": "object"
+        },
+        "duration_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration Seconds"
+        },
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "exit_code": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exit Code"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "plugin_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plugin Id"
+        },
+        "plugin_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plugin Version"
+        },
+        "result_state": {
+          "$ref": "#/$defs/ResultState"
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Summary"
+        },
+        "tool_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tool Name"
+        },
+        "tool_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tool Version"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "check_name",
+        "result_state"
+      ],
+      "title": "CheckSummary",
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_run_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Analysis Run Id"
+        },
+        "artifact_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Artifact Sha256"
+        },
+        "category": {
+          "$ref": "#/$defs/FindingCategory",
+          "default": "FORMAT_VALIDITY"
+        },
+        "code": {
+          "pattern": "^[A-Z][A-Z0-9_]{2,63}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "explanation": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Explanation"
+        },
+        "finding_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Finding Id",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "message": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "status": {
+          "$ref": "#/$defs/ResultState"
+        }
+      },
+      "required": [
+        "finding_id",
+        "code",
+        "severity",
+        "status",
+        "message",
+        "created_at"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "FindingCategory": {
+      "description": "Finding domains that must stay distinct in reports.",
+      "enum": [
+        "INTEGRITY",
+        "FORMAT_VALIDITY",
+        "SCIENTIFIC_PLAUSIBILITY",
+        "SECURITY",
+        "IDENTIFICATION",
+        "EXECUTION"
+      ],
+      "title": "FindingCategory",
+      "type": "string"
+    },
+    "IdentificationResult": {
+      "additionalProperties": false,
+      "properties": {
+        "active_content_suspected": {
+          "default": false,
+          "title": "Active Content Suspected",
+          "type": "boolean"
+        },
+        "archive_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Archive Kind"
+        },
+        "compression": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Compression"
+        },
+        "compression_mismatch": {
+          "default": false,
+          "title": "Compression Mismatch",
+          "type": "boolean"
+        },
+        "confidence": {
+          "default": "low",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "title": "Confidence",
+          "type": "string"
+        },
+        "content_format": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Content Format"
+        },
+        "corrupt_compression": {
+          "default": false,
+          "title": "Corrupt Compression",
+          "type": "boolean"
+        },
+        "detected_format": {
+          "default": "UNKNOWN",
+          "title": "Detected Format",
+          "type": "string"
+        },
+        "extension_compression": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Extension Compression"
+        },
+        "extension_format": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Extension Format"
+        },
+        "extension_mismatch": {
+          "default": false,
+          "title": "Extension Mismatch",
+          "type": "boolean"
+        },
+        "is_archive": {
+          "default": false,
+          "title": "Is Archive",
+          "type": "boolean"
+        },
+        "magic_description": {
+          "default": "unknown",
+          "title": "Magic Description",
+          "type": "string"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "original_extension": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Original Extension"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "title": "IdentificationResult",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "ParserComparisonResult": {
+      "additionalProperties": false,
+      "properties": {
+        "agreements": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Agreements",
+          "type": "array"
+        },
+        "compared_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Compared Fields",
+          "type": "array"
+        },
+        "disagreements": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Disagreements",
+          "type": "array"
+        },
+        "format": {
+          "title": "Format",
+          "type": "string"
+        },
+        "independence_assessment": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Independence Assessment",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "missing_coverage": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Coverage",
+          "type": "array"
+        },
+        "notice": {
+          "default": "Parser disagreement is evidence for review, not proof of a vulnerability. Majority vote does not establish the correct interpretation.",
+          "title": "Notice",
+          "type": "string"
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/ParserObservation"
+          },
+          "title": "Observations",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "shared_dependencies": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Shared Dependencies",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/ResultState"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "format",
+        "status"
+      ],
+      "title": "ParserComparisonResult",
+      "type": "object"
+    },
+    "ParserObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detail"
+        },
+        "evidence_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Id"
+        },
+        "header_present": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Header Present"
+        },
+        "kind": {
+          "enum": [
+            "builtin",
+            "external"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "missing_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Fields",
+          "type": "array"
+        },
+        "parser_id": {
+          "title": "Parser Id",
+          "type": "string"
+        },
+        "record_count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Record Count"
+        },
+        "result_state": {
+          "$ref": "#/$defs/ResultState"
+        },
+        "shared_dependencies": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Shared Dependencies",
+          "type": "array"
+        },
+        "tool_name": {
+          "title": "Tool Name",
+          "type": "string"
+        },
+        "tool_version": {
+          "title": "Tool Version",
+          "type": "string"
+        },
+        "valid": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "parser_id",
+        "kind",
+        "tool_name",
+        "tool_version",
+        "result_state"
+      ],
+      "title": "ParserObservation",
+      "type": "object"
+    },
+    "ResultState": {
+      "enum": [
+        "PASS",
+        "WARNING",
+        "FAIL",
+        "ERROR",
+        "NOT_RUN",
+        "NEEDS_REVIEW"
+      ],
+      "title": "ResultState",
+      "type": "string"
+    },
+    "Severity": {
+      "enum": [
+        "INFO",
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ],
+      "title": "Severity",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "analysis_run_id": {
+      "title": "Analysis Run Id",
+      "type": "string"
+    },
+    "archive": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ArchiveInspectionResult"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "artifact_id": {
+      "title": "Artifact Id",
+      "type": "string"
+    },
+    "artifact_sha256": {
+      "title": "Artifact Sha256",
+      "type": "string"
+    },
+    "artifact_size_bytes": {
+      "title": "Artifact Size Bytes",
+      "type": "integer"
+    },
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/CheckSummary"
+      },
+      "title": "Checks",
+      "type": "array"
+    },
+    "detected_format": {
+      "title": "Detected Format",
+      "type": "string"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "identification": {
+      "$ref": "#/$defs/IdentificationResult"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "parser_comparison": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ParserComparisonResult"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "report_type": {
+      "const": "sentinel",
+      "default": "sentinel",
+      "title": "Report Type",
+      "type": "string"
+    },
+    "result_state": {
+      "$ref": "#/$defs/ResultState"
+    },
+    "safety_notice": {
+      "default": "Selected checks passed or completed with findings. No result proves a file is safe, scientifically correct, or compliant.",
+      "title": "Safety Notice",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "generated_at",
+    "analysis_run_id",
+    "artifact_id",
+    "artifact_sha256",
+    "artifact_size_bytes",
+    "detected_format",
+    "result_state",
+    "identification"
+  ],
+  "title": "SentinelReport",
+  "type": "object"
+}

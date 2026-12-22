@@ -1,0 +1,5 @@
+LABELLED SYNTHETIC FAULT VARIANT
+Fault: missing declared input.
+Action: withhold reads.fastq from a disposable copy.
+Expected observation: nonzero exit with MISSING_INPUT and no outputs.
+Cleanup: delete the disposable workspace; never edit the fixture catalogue.

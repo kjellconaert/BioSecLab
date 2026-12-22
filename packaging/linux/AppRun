@@ -1,0 +1,10 @@
+#!/bin/sh
+# AppRun entry point for the BioSecLab AppImage.
+# Starts the bundled Python runtime and local workbench server. Extra
+# arguments (for example --no-browser --port 9000) go to `bioseclab launch`.
+set -eu
+HERE="$(dirname "$(readlink -f "$0")")"
+export BIOSECLAB_FRONTEND_DIST_DIR="$HERE/usr/share/bioseclab/frontend"
+export PYTHONNOUSERSITE=1
+export PYTHONDONTWRITEBYTECODE=1
+exec "$HERE/usr/python/bin/python3.13" -m bioseclab launch "$@"

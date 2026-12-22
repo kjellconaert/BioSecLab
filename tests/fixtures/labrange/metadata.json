@@ -1,0 +1,7 @@
+{
+  "assay": "SYNTHETIC-ASSAY-A",
+  "notice": "SYNTHETIC METADATA ONLY - fake sample panel for tests.",
+  "panel": "SYNTHETIC-PANEL-A",
+  "reference_id": "SYN-REF-001",
+  "synthetic": true
+}

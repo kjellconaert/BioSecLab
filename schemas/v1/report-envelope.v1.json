@@ -1,0 +1,395 @@
+{
+  "$defs": {
+    "JsonValue": {},
+    "ReportArtifactRef": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Artifact Id"
+        },
+        "detected_formats": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Detected Formats",
+          "type": "array"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "maxLength": 512,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "role": {
+          "default": "subject",
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Role",
+          "type": "string"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "size_bytes": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size Bytes"
+        }
+      },
+      "title": "ReportArtifactRef",
+      "type": "object"
+    },
+    "ReportConfigurationRef": {
+      "additionalProperties": false,
+      "properties": {
+        "fingerprint": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fingerprint"
+        },
+        "identifier": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Identifier",
+          "type": "string"
+        },
+        "kind": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Kind",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "identifier",
+        "version"
+      ],
+      "title": "ReportConfigurationRef",
+      "type": "object"
+    },
+    "ReportMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_digests": {
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "title": "Artifact Digests",
+          "type": "array"
+        },
+        "artifacts": {
+          "items": {
+            "$ref": "#/$defs/ReportArtifactRef"
+          },
+          "title": "Artifacts",
+          "type": "array"
+        },
+        "configuration_versions": {
+          "items": {
+            "$ref": "#/$defs/ReportConfigurationRef"
+          },
+          "title": "Configuration Versions",
+          "type": "array"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "generated_at": {
+          "format": "date-time",
+          "title": "Generated At",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "redaction": {
+          "$ref": "#/$defs/ReportRedactionSummary"
+        },
+        "report_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Report Id",
+          "type": "string"
+        },
+        "report_kind": {
+          "enum": [
+            "sentinel",
+            "parser_comparison",
+            "workflow",
+            "chaos",
+            "gate"
+          ],
+          "title": "Report Kind",
+          "type": "string"
+        },
+        "result_state": {
+          "$ref": "#/$defs/ResultState"
+        },
+        "safety_notice": {
+          "default": "Selected checks and policy outcomes do not prove that a file, workflow, or package is safe, scientifically correct, or compliant. A valid signature authenticates a key relationship under a trust model only.",
+          "title": "Safety Notice",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "source_schema_version": {
+          "maxLength": 32,
+          "minLength": 1,
+          "title": "Source Schema Version",
+          "type": "string"
+        },
+        "template_version": {
+          "maxLength": 32,
+          "minLength": 1,
+          "title": "Template Version",
+          "type": "string"
+        },
+        "timestamps": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Timestamps",
+          "type": "object"
+        },
+        "tool_plugin_versions": {
+          "items": {
+            "$ref": "#/$defs/ReportToolRef"
+          },
+          "title": "Tool Plugin Versions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "report_kind",
+        "report_id",
+        "template_version",
+        "source_schema_version",
+        "generated_at",
+        "result_state"
+      ],
+      "title": "ReportMetadata",
+      "type": "object"
+    },
+    "ReportRedactionSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "custom_pattern_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Custom Pattern Count",
+          "type": "integer"
+        },
+        "environment": {
+          "default": true,
+          "title": "Environment",
+          "type": "boolean"
+        },
+        "host_paths": {
+          "default": true,
+          "title": "Host Paths",
+          "type": "boolean"
+        },
+        "note": {
+          "default": "Report text, metadata, manifests, and generated standard files are redacted with the configured policy. Original artifact bytes included on explicit request are copied unchanged and are not redacted.",
+          "title": "Note",
+          "type": "string"
+        },
+        "policy_version": {
+          "default": "1.0",
+          "title": "Policy Version",
+          "type": "string"
+        },
+        "sample_ids": {
+          "default": true,
+          "title": "Sample Ids",
+          "type": "boolean"
+        },
+        "secrets": {
+          "default": true,
+          "title": "Secrets",
+          "type": "boolean"
+        },
+        "sensitive_metadata": {
+          "default": true,
+          "title": "Sensitive Metadata",
+          "type": "boolean"
+        }
+      },
+      "title": "ReportRedactionSummary",
+      "type": "object"
+    },
+    "ReportToolRef": {
+      "additionalProperties": false,
+      "properties": {
+        "identifier": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Identifier",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "plugin",
+            "tool",
+            "generator",
+            "scenario",
+            "signer"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "identifier",
+        "version"
+      ],
+      "title": "ReportToolRef",
+      "type": "object"
+    },
+    "ResultState": {
+      "enum": [
+        "PASS",
+        "WARNING",
+        "FAIL",
+        "ERROR",
+        "NOT_RUN",
+        "NEEDS_REVIEW"
+      ],
+      "title": "ResultState",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "envelope_type": {
+      "const": "bioseclab.report_envelope",
+      "default": "bioseclab.report_envelope",
+      "title": "Envelope Type",
+      "type": "string"
+    },
+    "metadata": {
+      "$ref": "#/$defs/ReportMetadata"
+    },
+    "payload": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "title": "Payload",
+      "type": "object"
+    },
+    "payload_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Payload Digest",
+      "type": "string"
+    },
+    "report_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Report Id",
+      "type": "string"
+    },
+    "report_kind": {
+      "enum": [
+        "sentinel",
+        "parser_comparison",
+        "workflow",
+        "chaos",
+        "gate"
+      ],
+      "title": "Report Kind",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "template_version": {
+      "maxLength": 32,
+      "minLength": 1,
+      "title": "Template Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "report_kind",
+    "report_id",
+    "template_version",
+    "metadata",
+    "payload_digest"
+  ],
+  "title": "ReportEnvelope",
+  "type": "object"
+}

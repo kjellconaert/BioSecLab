@@ -1,0 +1,8 @@
+{
+  "alteration": "labelled-fault-variant",
+  "assay": "SYNTHETIC-ASSAY-A",
+  "notice": "SYNTHETIC METADATA ONLY - fake sample panel for tests.",
+  "panel": "SYNTHETIC-PANEL-ALTERED",
+  "reference_id": "SYN-REF-001",
+  "synthetic": true
+}

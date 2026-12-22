@@ -1,0 +1,346 @@
+{
+  "$defs": {
+    "BundleArtifactEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Artifact Id"
+        },
+        "included": {
+          "default": false,
+          "title": "Included",
+          "type": "boolean"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "maxLength": 512,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "maxLength": 512,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path"
+        },
+        "role": {
+          "default": "subject",
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Role",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size Bytes"
+        }
+      },
+      "required": [
+        "sha256"
+      ],
+      "title": "BundleArtifactEntry",
+      "type": "object"
+    },
+    "BundleReportEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "html_path": {
+          "anyOf": [
+            {
+              "maxLength": 512,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Html Path"
+        },
+        "html_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Html Sha256"
+        },
+        "json_path": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Json Path",
+          "type": "string"
+        },
+        "json_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Json Sha256",
+          "type": "string"
+        },
+        "payload_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Payload Digest",
+          "type": "string"
+        },
+        "report_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Report Id",
+          "type": "string"
+        },
+        "report_kind": {
+          "enum": [
+            "sentinel",
+            "parser_comparison",
+            "workflow",
+            "chaos",
+            "gate"
+          ],
+          "title": "Report Kind",
+          "type": "string"
+        },
+        "schema_version": {
+          "maxLength": 32,
+          "minLength": 1,
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "template_version": {
+          "maxLength": 32,
+          "minLength": 1,
+          "title": "Template Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "report_kind",
+        "report_id",
+        "schema_version",
+        "template_version",
+        "json_path",
+        "json_sha256",
+        "payload_digest"
+      ],
+      "title": "BundleReportEntry",
+      "type": "object"
+    },
+    "BundleStandardEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "semantics_note": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Semantics Note",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "standard": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Standard",
+          "type": "string"
+        }
+      },
+      "required": [
+        "standard",
+        "path",
+        "sha256",
+        "size_bytes",
+        "semantics_note"
+      ],
+      "title": "BundleStandardEntry",
+      "type": "object"
+    },
+    "ReportRedactionSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "custom_pattern_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Custom Pattern Count",
+          "type": "integer"
+        },
+        "environment": {
+          "default": true,
+          "title": "Environment",
+          "type": "boolean"
+        },
+        "host_paths": {
+          "default": true,
+          "title": "Host Paths",
+          "type": "boolean"
+        },
+        "note": {
+          "default": "Report text, metadata, manifests, and generated standard files are redacted with the configured policy. Original artifact bytes included on explicit request are copied unchanged and are not redacted.",
+          "title": "Note",
+          "type": "string"
+        },
+        "policy_version": {
+          "default": "1.0",
+          "title": "Policy Version",
+          "type": "string"
+        },
+        "sample_ids": {
+          "default": true,
+          "title": "Sample Ids",
+          "type": "boolean"
+        },
+        "secrets": {
+          "default": true,
+          "title": "Secrets",
+          "type": "boolean"
+        },
+        "sensitive_metadata": {
+          "default": true,
+          "title": "Sensitive Metadata",
+          "type": "boolean"
+        }
+      },
+      "title": "ReportRedactionSummary",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "artifacts": {
+      "items": {
+        "$ref": "#/$defs/BundleArtifactEntry"
+      },
+      "title": "Artifacts",
+      "type": "array"
+    },
+    "bundle_directory": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "title": "Bundle Directory",
+      "type": "string"
+    },
+    "bundle_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Bundle Id",
+      "type": "string"
+    },
+    "bundle_schema_version": {
+      "default": "1.0",
+      "title": "Bundle Schema Version",
+      "type": "string"
+    },
+    "export_verification_passed": {
+      "default": true,
+      "title": "Export Verification Passed",
+      "type": "boolean"
+    },
+    "files_count": {
+      "minimum": 0,
+      "title": "Files Count",
+      "type": "integer"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Manifest Sha256",
+      "type": "string"
+    },
+    "redaction": {
+      "$ref": "#/$defs/ReportRedactionSummary"
+    },
+    "reports": {
+      "items": {
+        "$ref": "#/$defs/BundleReportEntry"
+      },
+      "title": "Reports",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "signed": {
+      "default": false,
+      "title": "Signed",
+      "type": "boolean"
+    },
+    "standards": {
+      "items": {
+        "$ref": "#/$defs/BundleStandardEntry"
+      },
+      "title": "Standards",
+      "type": "array"
+    }
+  },
+  "required": [
+    "bundle_id",
+    "bundle_directory",
+    "manifest_sha256",
+    "files_count"
+  ],
+  "title": "BundleExportResult",
+  "type": "object"
+}

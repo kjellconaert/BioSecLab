@@ -1,0 +1,45 @@
+{
+  "completed_at": "2026-12-20T00:01:00Z",
+  "config": {
+    "docker_enabled": false,
+    "synthetic": true,
+    "workflow": "labrange-nextflow-demo"
+  },
+  "exit_status": 0,
+  "notice": "SYNTHETIC WORKFLOW RUN METADATA ONLY - not a real analysis record.",
+  "params": {
+    "panel": "SYNTHETIC-PANEL-A",
+    "reads": "inputs/reads.fastq",
+    "synthetic": true
+  },
+  "platform": "nextflow",
+  "references": [
+    {
+      "name": "reference.fasta",
+      "path": "references/reference.fasta",
+      "sha256": "b814d266edc30730e0531c960bd67eeff024b4feb3d46983aa44748c1d34f133"
+    }
+  ],
+  "source_revision": "labrange-synthetic-v1.0.0",
+  "started_at": "2026-12-20T00:00:00Z",
+  "synthetic": true,
+  "tasks": [
+    {
+      "exit_status": 0,
+      "inputs": [
+        "inputs/reads.fastq"
+      ],
+      "name": "LABRANGE_SUMMARY",
+      "outputs": [
+        "outputs/summary.json"
+      ],
+      "status": "COMPLETED",
+      "task_id": "labrange_summary",
+      "tool": "synthetic_aligner"
+    }
+  ],
+  "tools": {
+    "synthetic_aligner": "1.0.0"
+  },
+  "workflow_name": "bioseclab-labrange-synthetic"
+}

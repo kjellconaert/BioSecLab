@@ -1,0 +1,943 @@
+{
+  "$defs": {
+    "BackendKind": {
+      "enum": [
+        "local_subprocess",
+        "podman"
+      ],
+      "title": "BackendKind",
+      "type": "string"
+    },
+    "ExecutionEnvironment": {
+      "additionalProperties": false,
+      "properties": {
+        "backend": {
+          "$ref": "#/$defs/BackendKind"
+        },
+        "isolation_level": {
+          "$ref": "#/$defs/IsolationLevel"
+        },
+        "isolation_warning": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Isolation Warning"
+        },
+        "mode": {
+          "const": "synthetic",
+          "default": "synthetic",
+          "title": "Mode",
+          "type": "string"
+        },
+        "network_policy": {
+          "title": "Network Policy",
+          "type": "string"
+        },
+        "non_root_execution": {
+          "title": "Non Root Execution",
+          "type": "string"
+        },
+        "runtime": {
+          "title": "Runtime",
+          "type": "string"
+        },
+        "synthetic": {
+          "const": true,
+          "default": true,
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "backend",
+        "isolation_level",
+        "network_policy",
+        "non_root_execution",
+        "runtime",
+        "target"
+      ],
+      "title": "ExecutionEnvironment",
+      "type": "object"
+    },
+    "ExecutionOutput": {
+      "additionalProperties": false,
+      "description": "Digest metadata for a regular file captured from a disposable work directory.",
+      "properties": {
+        "path": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{0,511}$",
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "size_bytes"
+      ],
+      "title": "ExecutionOutput",
+      "type": "object"
+    },
+    "Experiment": {
+      "additionalProperties": false,
+      "properties": {
+        "baseline_job_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baseline Job Id"
+        },
+        "cleanup_outcome": {
+          "anyOf": [
+            {
+              "maxLength": 512,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cleanup Outcome"
+        },
+        "completed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Completed At"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "differences": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Differences",
+          "type": "object"
+        },
+        "experiment_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Experiment Id",
+          "type": "string"
+        },
+        "faulted_job_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Faulted Job Id"
+        },
+        "resource_budget": {
+          "$ref": "#/$defs/ResourceBudget"
+        },
+        "result_state": {
+          "$ref": "#/$defs/ResultState",
+          "default": "NOT_RUN"
+        },
+        "scenario_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "scenario_version": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Scenario Version",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "seed": {
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "target_description": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Target Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "experiment_id",
+        "scenario_id",
+        "scenario_version",
+        "seed",
+        "target_description",
+        "resource_budget",
+        "created_at"
+      ],
+      "title": "Experiment",
+      "type": "object"
+    },
+    "IsolationLevel": {
+      "enum": [
+        "process_local",
+        "rootless_container"
+      ],
+      "title": "IsolationLevel",
+      "type": "string"
+    },
+    "JsonValue": {},
+    "RecoveryBehaviour": {
+      "additionalProperties": false,
+      "properties": {
+        "clean_retry_exit_code": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Clean Retry Exit Code"
+        },
+        "clean_retry_matches_baseline_logs": {
+          "title": "Clean Retry Matches Baseline Logs",
+          "type": "boolean"
+        },
+        "clean_retry_matches_baseline_metrics": {
+          "title": "Clean Retry Matches Baseline Metrics",
+          "type": "boolean"
+        },
+        "clean_retry_matches_baseline_outputs": {
+          "title": "Clean Retry Matches Baseline Outputs",
+          "type": "boolean"
+        },
+        "originals_unchanged": {
+          "title": "Originals Unchanged",
+          "type": "boolean"
+        },
+        "recovery_succeeded": {
+          "title": "Recovery Succeeded",
+          "type": "boolean"
+        },
+        "workspace_cleaned": {
+          "title": "Workspace Cleaned",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "clean_retry_exit_code",
+        "clean_retry_matches_baseline_outputs",
+        "clean_retry_matches_baseline_metrics",
+        "clean_retry_matches_baseline_logs",
+        "workspace_cleaned",
+        "originals_unchanged",
+        "recovery_succeeded"
+      ],
+      "title": "RecoveryBehaviour",
+      "type": "object"
+    },
+    "ResourceBudget": {
+      "additionalProperties": false,
+      "properties": {
+        "cpu_count": {
+          "exclusiveMinimum": 0,
+          "maximum": 1024,
+          "title": "Cpu Count",
+          "type": "number"
+        },
+        "max_output_bytes": {
+          "maximum": 1073741824,
+          "minimum": 1,
+          "title": "Max Output Bytes",
+          "type": "integer"
+        },
+        "memory_mb": {
+          "maximum": 4000000,
+          "minimum": 1,
+          "title": "Memory Mb",
+          "type": "integer"
+        },
+        "pids_limit": {
+          "maximum": 1000000,
+          "minimum": 1,
+          "title": "Pids Limit",
+          "type": "integer"
+        },
+        "timeout_seconds": {
+          "exclusiveMinimum": 0,
+          "maximum": 86400,
+          "title": "Timeout Seconds",
+          "type": "number"
+        }
+      },
+      "required": [
+        "timeout_seconds",
+        "cpu_count",
+        "memory_mb",
+        "pids_limit",
+        "max_output_bytes"
+      ],
+      "title": "ResourceBudget",
+      "type": "object"
+    },
+    "ResourceUsage": {
+      "additionalProperties": false,
+      "properties": {
+        "cancelled": {
+          "title": "Cancelled",
+          "type": "boolean"
+        },
+        "cpu_count": {
+          "title": "Cpu Count",
+          "type": "number"
+        },
+        "duration_seconds": {
+          "minimum": 0.0,
+          "title": "Duration Seconds",
+          "type": "number"
+        },
+        "max_output_bytes": {
+          "title": "Max Output Bytes",
+          "type": "integer"
+        },
+        "memory_mb": {
+          "title": "Memory Mb",
+          "type": "integer"
+        },
+        "output_count": {
+          "minimum": 0,
+          "title": "Output Count",
+          "type": "integer"
+        },
+        "output_total_bytes": {
+          "minimum": 0,
+          "title": "Output Total Bytes",
+          "type": "integer"
+        },
+        "pids_limit": {
+          "title": "Pids Limit",
+          "type": "integer"
+        },
+        "stderr_bytes": {
+          "minimum": 0,
+          "title": "Stderr Bytes",
+          "type": "integer"
+        },
+        "stdout_bytes": {
+          "minimum": 0,
+          "title": "Stdout Bytes",
+          "type": "integer"
+        },
+        "timed_out": {
+          "title": "Timed Out",
+          "type": "boolean"
+        },
+        "timeout_seconds": {
+          "title": "Timeout Seconds",
+          "type": "number"
+        }
+      },
+      "required": [
+        "timeout_seconds",
+        "cpu_count",
+        "memory_mb",
+        "pids_limit",
+        "max_output_bytes",
+        "duration_seconds",
+        "stdout_bytes",
+        "stderr_bytes",
+        "output_count",
+        "output_total_bytes",
+        "timed_out",
+        "cancelled"
+      ],
+      "title": "ResourceUsage",
+      "type": "object"
+    },
+    "ResultState": {
+      "enum": [
+        "PASS",
+        "WARNING",
+        "FAIL",
+        "ERROR",
+        "NOT_RUN",
+        "NEEDS_REVIEW"
+      ],
+      "title": "ResultState",
+      "type": "string"
+    },
+    "RunObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "backend": {
+          "$ref": "#/$defs/BackendKind"
+        },
+        "cancelled": {
+          "title": "Cancelled",
+          "type": "boolean"
+        },
+        "cleanup_ok": {
+          "title": "Cleanup Ok",
+          "type": "boolean"
+        },
+        "duration_seconds": {
+          "minimum": 0.0,
+          "title": "Duration Seconds",
+          "type": "number"
+        },
+        "error_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error Code"
+        },
+        "exit_code": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Exit Code"
+        },
+        "isolation_level": {
+          "$ref": "#/$defs/IsolationLevel"
+        },
+        "isolation_warning": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Isolation Warning"
+        },
+        "job_id": {
+          "title": "Job Id",
+          "type": "string"
+        },
+        "log_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Log Sha256",
+          "type": "string"
+        },
+        "metrics": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "$ref": "#/$defs/JsonValue"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Metrics"
+        },
+        "outputs": {
+          "items": {
+            "$ref": "#/$defs/ExecutionOutput"
+          },
+          "title": "Outputs",
+          "type": "array"
+        },
+        "phase": {
+          "enum": [
+            "baseline",
+            "faulted",
+            "recovery"
+          ],
+          "title": "Phase",
+          "type": "string"
+        },
+        "resource_usage": {
+          "$ref": "#/$defs/ResourceUsage"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "stderr": {
+          "title": "Stderr",
+          "type": "string"
+        },
+        "stderr_truncated": {
+          "title": "Stderr Truncated",
+          "type": "boolean"
+        },
+        "stdout": {
+          "title": "Stdout",
+          "type": "string"
+        },
+        "stdout_truncated": {
+          "title": "Stdout Truncated",
+          "type": "boolean"
+        },
+        "synthetic": {
+          "const": true,
+          "default": true,
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "timed_out": {
+          "title": "Timed Out",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "phase",
+        "job_id",
+        "backend",
+        "isolation_level",
+        "exit_code",
+        "timed_out",
+        "cancelled",
+        "duration_seconds",
+        "stdout",
+        "stderr",
+        "stdout_truncated",
+        "stderr_truncated",
+        "log_sha256",
+        "resource_usage",
+        "cleanup_ok"
+      ],
+      "title": "RunObservation",
+      "type": "object"
+    },
+    "ScenarioDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed_scope": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Allowed Scope",
+          "type": "array"
+        },
+        "cleanup_procedure": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Cleanup Procedure",
+          "type": "array"
+        },
+        "description": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "deterministic_seed_required": {
+          "const": true,
+          "default": true,
+          "title": "Deterministic Seed Required",
+          "type": "boolean"
+        },
+        "expected_observation": {
+          "$ref": "#/$defs/ScenarioExpectation"
+        },
+        "mutation": {
+          "$ref": "#/$defs/ScenarioMutation"
+        },
+        "network_required": {
+          "const": false,
+          "default": false,
+          "title": "Network Required",
+          "type": "boolean"
+        },
+        "plugin_id": {
+          "maxLength": 64,
+          "minLength": 3,
+          "pattern": "^[a-z0-9][a-z0-9._-]*$",
+          "title": "Plugin Id",
+          "type": "string"
+        },
+        "preconditions": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Preconditions",
+          "type": "array"
+        },
+        "resource_budget": {
+          "$ref": "#/$defs/ResourceBudget"
+        },
+        "safety_classification": {
+          "const": "operational_data_integrity",
+          "default": "operational_data_integrity",
+          "title": "Safety Classification",
+          "type": "string"
+        },
+        "scenario_id": {
+          "pattern": "^[a-z0-9][a-z0-9-]{1,63}$",
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "scenario_version": {
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$",
+          "title": "Scenario Version",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "synthetic_only": {
+          "const": true,
+          "default": true,
+          "title": "Synthetic Only",
+          "type": "boolean"
+        },
+        "target_selectors": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Target Selectors",
+          "type": "array"
+        },
+        "title": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "scenario_version",
+        "plugin_id",
+        "title",
+        "description",
+        "target_selectors",
+        "preconditions",
+        "mutation",
+        "allowed_scope",
+        "resource_budget",
+        "expected_observation",
+        "cleanup_procedure"
+      ],
+      "title": "ScenarioDefinition",
+      "type": "object"
+    },
+    "ScenarioExpectation": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "expect_fault_outputs": {
+          "default": false,
+          "title": "Expect Fault Outputs",
+          "type": "boolean"
+        },
+        "expect_log_difference": {
+          "default": true,
+          "title": "Expect Log Difference",
+          "type": "boolean"
+        },
+        "expect_metric_difference": {
+          "default": true,
+          "title": "Expect Metric Difference",
+          "type": "boolean"
+        },
+        "expect_output_difference": {
+          "default": true,
+          "title": "Expect Output Difference",
+          "type": "boolean"
+        },
+        "expected_error_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Expected Error Codes",
+          "type": "array"
+        },
+        "expected_fault_exit": {
+          "enum": [
+            "zero",
+            "nonzero",
+            "cancelled"
+          ],
+          "title": "Expected Fault Exit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expected_fault_exit",
+        "description"
+      ],
+      "title": "ScenarioExpectation",
+      "type": "object"
+    },
+    "ScenarioMutation": {
+      "additionalProperties": false,
+      "properties": {
+        "affected_paths": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Affected Paths",
+          "type": "array"
+        },
+        "description": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "kind": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "description"
+      ],
+      "title": "ScenarioMutation",
+      "type": "object"
+    },
+    "TargetDescriptor": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "fixture_catalogue_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Fixture Catalogue Id",
+          "type": "string"
+        },
+        "fixture_catalogue_version": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Fixture Catalogue Version",
+          "type": "string"
+        },
+        "fixture_seed": {
+          "minimum": 0,
+          "title": "Fixture Seed",
+          "type": "integer"
+        },
+        "input_fixture_digests": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Input Fixture Digests",
+          "type": "object"
+        },
+        "pipeline_fixture_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Pipeline Fixture Sha256",
+          "type": "string"
+        },
+        "synthetic": {
+          "const": true,
+          "default": true,
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "target_id": {
+          "const": "labrange-python-demo",
+          "default": "labrange-python-demo",
+          "title": "Target Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "description",
+        "fixture_catalogue_id",
+        "fixture_catalogue_version",
+        "fixture_seed",
+        "pipeline_fixture_sha256"
+      ],
+      "title": "TargetDescriptor",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "baseline": {
+      "$ref": "#/$defs/RunObservation"
+    },
+    "cleanup_outcome": {
+      "maxLength": 512,
+      "minLength": 1,
+      "title": "Cleanup Outcome",
+      "type": "string"
+    },
+    "declared_limits": {
+      "$ref": "#/$defs/ResourceBudget"
+    },
+    "differences": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "title": "Differences",
+      "type": "object"
+    },
+    "environment": {
+      "$ref": "#/$defs/ExecutionEnvironment"
+    },
+    "experiment": {
+      "$ref": "#/$defs/Experiment"
+    },
+    "faulted": {
+      "$ref": "#/$defs/RunObservation"
+    },
+    "faulted_limits": {
+      "$ref": "#/$defs/ResourceBudget"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "notice": {
+      "default": "SYNTHETIC CHAOS EXPERIMENT ONLY. Faults are applied only to disposable copies of LabRange synthetic fixtures. Results do not prove a workflow is safe or correct.",
+      "title": "Notice",
+      "type": "string"
+    },
+    "originals_unchanged": {
+      "title": "Originals Unchanged",
+      "type": "boolean"
+    },
+    "recovery": {
+      "$ref": "#/$defs/RunObservation"
+    },
+    "recovery_behaviour": {
+      "$ref": "#/$defs/RecoveryBehaviour"
+    },
+    "report_type": {
+      "const": "chaos_experiment",
+      "default": "chaos_experiment",
+      "title": "Report Type",
+      "type": "string"
+    },
+    "result_state": {
+      "$ref": "#/$defs/ResultState"
+    },
+    "scenario": {
+      "$ref": "#/$defs/ScenarioDefinition"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "synthetic": {
+      "const": true,
+      "default": true,
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "target": {
+      "$ref": "#/$defs/TargetDescriptor"
+    }
+  },
+  "required": [
+    "generated_at",
+    "experiment",
+    "scenario",
+    "target",
+    "environment",
+    "declared_limits",
+    "faulted_limits",
+    "baseline",
+    "faulted",
+    "recovery",
+    "recovery_behaviour",
+    "cleanup_outcome",
+    "originals_unchanged",
+    "result_state"
+  ],
+  "title": "ExperimentReport",
+  "type": "object"
+}

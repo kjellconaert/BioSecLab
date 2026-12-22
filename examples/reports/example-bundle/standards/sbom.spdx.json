@@ -1,0 +1,52 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "creationInfo": {
+    "comment": "Derived from imported workflow tool and container metadata only. Not a complete SBOM and not a licence or vulnerability statement.",
+    "created": "2026-12-20T00:05:00+00:00",
+    "creators": [
+      "Tool: bioseclab-0.1.0.dev0"
+    ]
+  },
+  "dataLicense": "CC0-1.0",
+  "documentNamespace": "https://bioseclab.local/spdx/workflow/example-workflow-run-0001/41a892cc88655fb903d71c489de0db4d7fb0ac8aabe6571e1587908983cccc38",
+  "name": "bioseclab-workflow-inventory-example-workflow-run-0001",
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-Package-tool-e97029ab254f",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "name": "samtools",
+      "primaryPackagePurpose": "APPLICATION",
+      "supplier": "NOASSERTION",
+      "versionInfo": "1.18"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-container-ee7a6e76d19f",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c312725d65268d381a33f89e60a9b69b8fefa02ee3e4e9dfd1a639caf897ac6c"
+        }
+      ],
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "name": "quay.io/example/samtools:1.18",
+      "primaryPackagePurpose": "CONTAINER",
+      "supplier": "NOASSERTION",
+      "versionInfo": "c312725d65268d381a33f89e60a9b69b8fefa02ee3e4e9dfd1a639caf897ac6c"
+    }
+  ],
+  "relationships": [
+    {
+      "relatedSpdxElement": "SPDXRef-Package-tool-e97029ab254f",
+      "relationshipType": "DESCRIBES",
+      "spdxElementId": "SPDXRef-DOCUMENT"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-container-ee7a6e76d19f",
+      "relationshipType": "DESCRIBES",
+      "spdxElementId": "SPDXRef-DOCUMENT"
+    }
+  ],
+  "spdxVersion": "SPDX-2.3"
+}

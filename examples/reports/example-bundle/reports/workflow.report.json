@@ -1,0 +1,253 @@
+{
+  "envelope_type": "bioseclab.report_envelope",
+  "metadata": {
+    "artifact_digests": [
+      "1567f6b79202fb7422301a092f8651c6b340498d29288467d1527b7ce1e9a0d6",
+      "c0ffcfbc1fe92ac8cf624d86cd0c1503a7ba0f4ca950ed1f8965f930410d50ca",
+      "c312725d65268d381a33f89e60a9b69b8fefa02ee3e4e9dfd1a639caf897ac6c",
+      "e3339bfb9b9dacb8c362b62ad9c2e4ab1458fe128e1ba5478a0c3ad66d482f9e",
+      "fb204ebb7d0eb744067bebdad4d1461e85bace0e08b1ff6160f24cf94f22ed83"
+    ],
+    "artifacts": [
+      {
+        "artifact_id": null,
+        "detected_formats": [],
+        "name": "reads.fastq",
+        "role": "input",
+        "sha256": "c0ffcfbc1fe92ac8cf624d86cd0c1503a7ba0f4ca950ed1f8965f930410d50ca",
+        "size_bytes": 64
+      },
+      {
+        "artifact_id": null,
+        "detected_formats": [],
+        "name": "summary.json",
+        "role": "output",
+        "sha256": "fb204ebb7d0eb744067bebdad4d1461e85bace0e08b1ff6160f24cf94f22ed83",
+        "size_bytes": 32
+      },
+      {
+        "artifact_id": null,
+        "detected_formats": [],
+        "name": "references/genome.fa",
+        "role": "reference",
+        "sha256": "e3339bfb9b9dacb8c362b62ad9c2e4ab1458fe128e1ba5478a0c3ad66d482f9e",
+        "size_bytes": 128
+      },
+      {
+        "artifact_id": null,
+        "detected_formats": [],
+        "name": "main.nf",
+        "role": "workflow_definition",
+        "sha256": "1567f6b79202fb7422301a092f8651c6b340498d29288467d1527b7ce1e9a0d6",
+        "size_bytes": 48
+      },
+      {
+        "artifact_id": null,
+        "detected_formats": [],
+        "name": "quay.io/example/samtools:1.18",
+        "role": "container",
+        "sha256": "c312725d65268d381a33f89e60a9b69b8fefa02ee3e4e9dfd1a639caf897ac6c",
+        "size_bytes": null
+      }
+    ],
+    "configuration_versions": [
+      {
+        "fingerprint": null,
+        "identifier": "workflow",
+        "kind": "report_schema",
+        "version": "1.0"
+      },
+      {
+        "fingerprint": null,
+        "identifier": "bioseclab.report_template",
+        "kind": "template",
+        "version": "1.0"
+      },
+      {
+        "fingerprint": "776202cb9fdc3914b95dab8a3596f8810b887bed6e570c610bd42013ce04074b",
+        "identifier": "example/synthetic-workflow",
+        "kind": "workflow_configuration",
+        "version": "example-revision-1"
+      },
+      {
+        "fingerprint": "536293274fcc36b8287b0143a4724d64d8085344945ce674482f14d5fe29c2bb",
+        "identifier": "example/synthetic-workflow",
+        "kind": "workflow_parameters",
+        "version": "redacted_fingerprint"
+      }
+    ],
+    "evidence_refs": [
+      "example-evidence-0001"
+    ],
+    "generated_at": "2026-12-20T00:05:00Z",
+    "limitations": [
+      "Example report generated from synthetic data only.",
+      "Imported provenance fields do not demonstrate reproducibility."
+    ],
+    "redaction": {
+      "custom_pattern_count": 0,
+      "environment": true,
+      "host_paths": true,
+      "note": "Report text, metadata, manifests, and generated standard files are redacted with the configured policy. Original artifact bytes included on explicit request are copied unchanged and are not redacted.",
+      "policy_version": "1.0",
+      "sample_ids": true,
+      "secrets": true,
+      "sensitive_metadata": true
+    },
+    "report_id": "example-workflow-run-0001",
+    "report_kind": "workflow",
+    "result_state": "PASS",
+    "safety_notice": "Selected checks and policy outcomes do not prove that a file, workflow, or package is safe, scientifically correct, or compliant. A valid signature authenticates a key relationship under a trust model only.",
+    "schema_version": "1.0",
+    "source_schema_version": "1.0",
+    "template_version": "1.0",
+    "timestamps": {
+      "report_generated_at": "2026-12-20T00:05:00+00:00",
+      "workflow_completed_at": "2026-12-20T00:04:00+00:00",
+      "workflow_imported_at": "2026-12-20T00:05:00+00:00",
+      "workflow_started_at": "2026-12-20T00:00:00+00:00"
+    },
+    "tool_plugin_versions": [
+      {
+        "identifier": "bioseclab",
+        "kind": "generator",
+        "version": "0.1.0.dev0"
+      },
+      {
+        "identifier": "bioseclab.workflow-assurance",
+        "kind": "plugin",
+        "version": "0.1.0"
+      },
+      {
+        "identifier": "samtools",
+        "kind": "tool",
+        "version": "1.18"
+      }
+    ]
+  },
+  "payload": {
+    "edges": [],
+    "evidence": [
+      {
+        "check_name": "workflow.import",
+        "configuration": {
+          "adapter": "nextflow:read_only"
+        },
+        "created_at": "2026-12-20T00:05:00Z",
+        "evidence_id": "example-evidence-0001",
+        "plugin_id": "bioseclab.workflow-assurance",
+        "plugin_version": "0.1.0",
+        "result_state": "PASS",
+        "schema_version": "1.0",
+        "workflow_run_id": "example-workflow-run-0001"
+      }
+    ],
+    "generated_at": "2026-12-20T00:05:00Z",
+    "inferred_edge_count": 0,
+    "inferred_fields": [],
+    "limitations": [
+      "Example report generated from synthetic data only.",
+      "Imported provenance fields do not demonstrate reproducibility."
+    ],
+    "missing_fields": [],
+    "nodes": [],
+    "report_type": "workflow_assurance",
+    "reproducibility_statement": "Imported provenance fields do not demonstrate reproducibility.",
+    "reproducibility_status": "NOT_ASSESSED",
+    "result_state": "PASS",
+    "schema_version": "1.0",
+    "workflow_run": {
+      "completed_at": "2026-12-20T00:04:00Z",
+      "config_fingerprint": "776202cb9fdc3914b95dab8a3596f8810b887bed6e570c610bd42013ce04074b",
+      "exit_status": 0,
+      "imported_at": "2026-12-20T00:05:00Z",
+      "input_artifact_digests": [
+        "c0ffcfbc1fe92ac8cf624d86cd0c1503a7ba0f4ca950ed1f8965f930410d50ca"
+      ],
+      "metadata": {
+        "containers": [
+          {
+            "digest": "c312725d65268d381a33f89e60a9b69b8fefa02ee3e4e9dfd1a639caf897ac6c",
+            "pinned": true,
+            "reference": "quay.io/example/samtools:1.18",
+            "source": "run-metadata.json",
+            "tag": "1.18"
+          }
+        ],
+        "references": [
+          {
+            "inferred": false,
+            "name": "references/genome.fa",
+            "sha256": "e3339bfb9b9dacb8c362b62ad9c2e4ab1458fe128e1ba5478a0c3ad66d482f9e",
+            "size_bytes": 128,
+            "source": "run-metadata.json"
+          }
+        ],
+        "reproducibility_status": "NOT_ASSESSED",
+        "tasks": [
+          {
+            "exit_status": 0,
+            "inputs": [
+              {
+                "direction": "input",
+                "name": "reads.fastq",
+                "sha256": "c0ffcfbc1fe92ac8cf624d86cd0c1503a7ba0f4ca950ed1f8965f930410d50ca",
+                "size_bytes": 64,
+                "source": "run-metadata.json"
+              }
+            ],
+            "name": "EXAMPLE_TASK",
+            "outputs": [
+              {
+                "direction": "output",
+                "name": "summary.json",
+                "sha256": "fb204ebb7d0eb744067bebdad4d1461e85bace0e08b1ff6160f24cf94f22ed83",
+                "size_bytes": 32,
+                "source": "run-metadata.json"
+              }
+            ],
+            "status": "COMPLETED",
+            "task_id": "task1",
+            "tool": "samtools"
+          }
+        ],
+        "tools": [
+          {
+            "inferred": false,
+            "name": "samtools",
+            "source": "run-metadata.json",
+            "version": "1.18"
+          }
+        ],
+        "workflow_definition": {
+          "files": [
+            {
+              "path": "main.nf",
+              "sha256": "1567f6b79202fb7422301a092f8651c6b340498d29288467d1527b7ce1e9a0d6",
+              "size_bytes": 48
+            }
+          ],
+          "name": "example/synthetic-workflow",
+          "platform": "nextflow",
+          "revision": "example-revision-1"
+        }
+      },
+      "missing_fields": [],
+      "output_artifact_digests": [
+        "fb204ebb7d0eb744067bebdad4d1461e85bace0e08b1ff6160f24cf94f22ed83"
+      ],
+      "parameter_fingerprint": "536293274fcc36b8287b0143a4724d64d8085344945ce674482f14d5fe29c2bb",
+      "platform": "nextflow",
+      "schema_version": "1.0",
+      "source_revision": "example-revision-1",
+      "started_at": "2026-12-20T00:00:00Z",
+      "workflow_name": "example/synthetic-workflow",
+      "workflow_run_id": "example-workflow-run-0001"
+    }
+  },
+  "payload_digest": "41a892cc88655fb903d71c489de0db4d7fb0ac8aabe6571e1587908983cccc38",
+  "report_id": "example-workflow-run-0001",
+  "report_kind": "workflow",
+  "schema_version": "1.0",
+  "template_version": "1.0"
+}

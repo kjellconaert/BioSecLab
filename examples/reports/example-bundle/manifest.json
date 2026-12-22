@@ -1,0 +1,192 @@
+{
+  "artifacts": [
+    {
+      "artifact_id": null,
+      "included": false,
+      "name": "reads.fastq",
+      "path": null,
+      "role": "input",
+      "sha256": "c0ffcfbc1fe92ac8cf624d86cd0c1503a7ba0f4ca950ed1f8965f930410d50ca",
+      "size_bytes": 64
+    },
+    {
+      "artifact_id": null,
+      "included": false,
+      "name": "summary.json",
+      "path": null,
+      "role": "output",
+      "sha256": "fb204ebb7d0eb744067bebdad4d1461e85bace0e08b1ff6160f24cf94f22ed83",
+      "size_bytes": 32
+    },
+    {
+      "artifact_id": null,
+      "included": false,
+      "name": "references/genome.fa",
+      "path": null,
+      "role": "reference",
+      "sha256": "e3339bfb9b9dacb8c362b62ad9c2e4ab1458fe128e1ba5478a0c3ad66d482f9e",
+      "size_bytes": 128
+    },
+    {
+      "artifact_id": null,
+      "included": false,
+      "name": "main.nf",
+      "path": null,
+      "role": "workflow_definition",
+      "sha256": "1567f6b79202fb7422301a092f8651c6b340498d29288467d1527b7ce1e9a0d6",
+      "size_bytes": 48
+    },
+    {
+      "artifact_id": null,
+      "included": false,
+      "name": "quay.io/example/samtools:1.18",
+      "path": null,
+      "role": "container",
+      "sha256": "c312725d65268d381a33f89e60a9b69b8fefa02ee3e4e9dfd1a639caf897ac6c",
+      "size_bytes": null
+    }
+  ],
+  "bundle_id": "example-evidence-bundle-0001",
+  "bundle_schema_version": "1.0",
+  "bundle_type": "bioseclab.evidence_bundle",
+  "created_at": "2026-12-21T13:12:16.086345Z",
+  "evidence_index_path": "evidence/evidence-index.json",
+  "evidence_index_sha256": "96b2d99e562f612bad2435ca8db8edab9f1c6a17dacb772aba715bf8ac1e8e32",
+  "evidence_index_size_bytes": 691,
+  "evidence_refs": [
+    "example-evidence-0001"
+  ],
+  "files": [
+    {
+      "media_type": "application/json",
+      "path": "evidence/evidence-index.json",
+      "role": "evidence_index",
+      "sha256": "96b2d99e562f612bad2435ca8db8edab9f1c6a17dacb772aba715bf8ac1e8e32",
+      "size_bytes": 691
+    },
+    {
+      "media_type": "text/html",
+      "path": "reports/workflow.report.html",
+      "role": "report_html",
+      "sha256": "1feef7456a6d0dc7b96666962f6709f8326109e9e0b10d27c2f7ce93270456d0",
+      "size_bytes": 11295
+    },
+    {
+      "media_type": "application/json",
+      "path": "reports/workflow.report.json",
+      "role": "report_json",
+      "sha256": "a236d65d67f62f9ea18321f96ff5a6c4f39861ae4739676a8d3166190a5b9daf",
+      "size_bytes": 8600
+    },
+    {
+      "media_type": "application/json",
+      "path": "standards/attestation.intoto.json",
+      "role": "standard",
+      "sha256": "19842b5e84a9d8a34dd921eb5ea059a64dcb1b836343c1614d4cc1edbef5592d",
+      "size_bytes": 5744
+    },
+    {
+      "media_type": "application/json",
+      "path": "standards/provenance.ro-crate.json",
+      "role": "standard",
+      "sha256": "e3a9ff9d0c7bf5e942284a6f009f5b1ffdf94cb9ee4a3ccdfbfae1e6a0e8d9fc",
+      "size_bytes": 4336
+    },
+    {
+      "media_type": "application/json",
+      "path": "standards/sbom.cdx.json",
+      "role": "standard",
+      "sha256": "0bd9dd7758bc999e4cdaf564aafd36db00c7332d6382260730e68f2e358ef409",
+      "size_bytes": 1882
+    },
+    {
+      "media_type": "application/json",
+      "path": "standards/sbom.spdx.json",
+      "role": "standard",
+      "sha256": "7957fb64d8e695f41f475f80d10e06376387189f5174fb03402e5e7969202924",
+      "size_bytes": 1761
+    }
+  ],
+  "generator": {
+    "identifier": "bioseclab",
+    "kind": "generator",
+    "version": "0.1.0.dev0"
+  },
+  "limitations": [
+    "Selected checks and policy outcomes do not prove that a file, workflow, or package is safe, scientifically correct, or compliant. A valid signature authenticates a key relationship under a trust model only.",
+    "A valid signature authenticates a relationship to a key under a trust model. It does not prove content is benign, valid, or scientifically correct.",
+    "Bundle integrity verification checks listed file digests and structure only. An unsigned bundle provides no signer authenticity.",
+    "A bundle contains selected evidence references, not a copy of the BioSecLab database.",
+    "External standard files are best-effort mappings within their intended scope and are not certifications or complete inventories.",
+    "Report text, metadata, manifests, and generated standard files are redacted with the configured policy. Original artifact bytes included on explicit request are copied unchanged and are not redacted."
+  ],
+  "redaction": {
+    "custom_pattern_count": 0,
+    "environment": true,
+    "host_paths": true,
+    "note": "Report text, metadata, manifests, and generated standard files are redacted with the configured policy. Original artifact bytes included on explicit request are copied unchanged and are not redacted.",
+    "policy_version": "1.0",
+    "sample_ids": true,
+    "secrets": true,
+    "sensitive_metadata": true
+  },
+  "reports": [
+    {
+      "html_path": "reports/workflow.report.html",
+      "html_sha256": "1feef7456a6d0dc7b96666962f6709f8326109e9e0b10d27c2f7ce93270456d0",
+      "json_path": "reports/workflow.report.json",
+      "json_sha256": "a236d65d67f62f9ea18321f96ff5a6c4f39861ae4739676a8d3166190a5b9daf",
+      "payload_digest": "41a892cc88655fb903d71c489de0db4d7fb0ac8aabe6571e1587908983cccc38",
+      "report_id": "example-workflow-run-0001",
+      "report_kind": "workflow",
+      "schema_version": "1.0",
+      "template_version": "1.0"
+    }
+  ],
+  "schema_version": "1.0",
+  "signature_statement": "Selected checks and policy outcomes do not prove that a file, workflow, or package is safe, scientifically correct, or compliant. A valid signature authenticates a key relationship under a trust model only.",
+  "signatures": {
+    "attestation_signature_path": null,
+    "limitations": [
+      "A valid signature authenticates a relationship to a key under a trust model. It does not prove content is benign, valid, or scientifically correct."
+    ],
+    "manifest_signature_path": null,
+    "signature_algorithm": null,
+    "signature_scheme": "openssl-cms-detached-pem",
+    "signed": false,
+    "signer_certificate_path": null,
+    "signer_certificate_sha256": null,
+    "tool_name": null,
+    "tool_version": null
+  },
+  "standards": [
+    {
+      "path": "standards/attestation.intoto.json",
+      "semantics_note": "in-toto Statement v1 claim about artifact digests and the BioSecLab report metadata. It is unsigned unless a detached CMS signature accompanies it. A valid signature does not prove the content is benign or scientifically correct.",
+      "sha256": "19842b5e84a9d8a34dd921eb5ea059a64dcb1b836343c1614d4cc1edbef5592d",
+      "size_bytes": 5744,
+      "standard": "in-toto-statement-v1"
+    },
+    {
+      "path": "standards/provenance.ro-crate.json",
+      "semantics_note": "RO-Crate 1.1 JSON-LD subset packaging imported workflow provenance fields. It is not a certified Workflow Run RO-Crate profile implementation and does not assess reproducibility.",
+      "sha256": "e3a9ff9d0c7bf5e942284a6f009f5b1ffdf94cb9ee4a3ccdfbfae1e6a0e8d9fc",
+      "size_bytes": 4336,
+      "standard": "ro-crate-1.1"
+    },
+    {
+      "path": "standards/sbom.cdx.json",
+      "semantics_note": "CycloneDX 1.5 JSON SBOM derived only from imported workflow tool and container metadata. It is not a complete software inventory; absence of a component does not prove absence, and no vulnerability claim is made.",
+      "sha256": "0bd9dd7758bc999e4cdaf564aafd36db00c7332d6382260730e68f2e358ef409",
+      "size_bytes": 1882,
+      "standard": "cyclonedx-1.5"
+    },
+    {
+      "path": "standards/sbom.spdx.json",
+      "semantics_note": "SPDX 2.3 JSON document derived only from imported workflow tool and container metadata. Packages are inventory entries, not a licence or vulnerability statement.",
+      "sha256": "7957fb64d8e695f41f475f80d10e06376387189f5174fb03402e5e7969202924",
+      "size_bytes": 1761,
+      "standard": "spdx-2.3"
+    }
+  ]
+}

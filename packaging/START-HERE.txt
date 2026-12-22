@@ -1,0 +1,124 @@
+BioSecLab 0.1.0rc1 - Share Package
+==================================
+
+This zip contains everything needed to run BioSecLab from a local folder:
+- Windows x64 portable package (BioSecLab.exe and bundled runtime).
+- Linux x86_64 AppImage (bundled runtime and workbench).
+- Clean source tree with docs, tests, and packaging files, including the
+  macOS app build script (packaging/macos/build-app.sh).
+- SHA256SUMS.txt with SHA-256 checksums of the main files.
+
+All data in examples, demos, and tests is synthetic. BioSecLab is a local
+single-user workbench. Passing checks or valid signatures do not prove that a
+file is safe, scientifically correct, or compliant.
+
+Step 1: Extract this zip
+------------------------
+Extract the whole zip to a folder you can write to. On Windows, right-click
+the zip and select "Extract All". Do not run files from inside the zip preview.
+
+Step 2: Start BioSecLab
+-----------------------
+Windows 10/11 x64:
+1. Open windows\BioSecLab-0.1.0rc1-windows-x64\.
+2. Double-click BioSecLab.exe.
+3. BioSecLab opens in its own desktop window. Keep the console window open
+   while you use it. Close the BioSecLab window or press Ctrl+C in the console
+   to stop the local server. If the native window cannot start, BioSecLab
+   tries an Edge or Chrome app window, then the default browser.
+4. Optional: double-click Install-BioSecLab.cmd to install for the current
+   user in %LOCALAPPDATA%\Programs\BioSecLab and create Desktop and Start Menu
+   shortcuts. No administrator rights are needed.
+5. Windows may show a SmartScreen warning because the files are unsigned.
+   Choose "More info" and "Run anyway" only if you trust the source.
+
+Linux x86_64 (Fedora KDE Plasma or other modern x86_64 distributions):
+1. Open a terminal in the extracted folder.
+2. Run:
+     chmod +x linux/BioSecLab-0.1.0rc1-x86_64.AppImage
+     ./linux/BioSecLab-0.1.0rc1-x86_64.AppImage
+3. The local server starts and the workbench opens in a standalone Chromium or
+   Edge app window when one is installed, otherwise in the default browser.
+   Keep the terminal open. Press Ctrl+C to stop.
+4. If FUSE is not available, run:
+     APPIMAGE_EXTRACT_AND_RUN=1 ./linux/BioSecLab-0.1.0rc1-x86_64.AppImage
+
+macOS 12+ (Apple Silicon or Intel):
+The macOS app bundle is built on a Mac (or by the GitHub Release workflow):
+  cd source
+  bash packaging/macos/build-app.sh
+Then open release/macos/BioSecLab-0.1.0rc1-macos-<arch>.dmg, drag
+BioSecLab.app into Applications, and open it. The app is ad-hoc signed and not
+notarized, so on first launch use System Settings > Privacy & Security >
+"Open Anyway" (or right-click > Open on macOS 12-14). Data is stored in
+~/Library/Application Support/BioSecLab/data. See
+packaging/macos/README-MACOS.txt for details.
+
+The launchers print the URL, choose a free loopback port when the default
+port is busy, and keep data in a per-user folder:
+- Windows: %LOCALAPPDATA%\BioSecLab\data
+- Linux: ~/.local/share/bioseclab (or $XDG_DATA_HOME/bioseclab)
+- macOS: ~/Library/Application Support/BioSecLab/data
+
+Path fields in the workbench have "Choose file..." and "Choose folder..."
+buttons that open the native file dialog of your operating system. Manual
+path entry still works.
+
+Step 3: Optional source setup
+-----------------------------
+The source folder is the full source tree for development or custom builds:
+  cd source
+  uv sync --frozen
+  cd frontend
+  bun install --frozen-lockfile
+  bun run build
+  cd ..
+  uv run bioseclab launch
+For the source tree, Bun 1.4 or newer and Python 3.13 through uv are needed.
+
+Step 4: Verify checksums (optional)
+-----------------------------------
+From this extracted folder:
+  sha256sum -c SHA256SUMS.txt
+On Windows PowerShell:
+  Get-FileHash windows\BioSecLab-0.1.0rc1-windows-x64\BioSecLab.exe -Algorithm SHA256
+
+Important limits
+----------------
+- The Windows portable package was rebuilt with
+  packaging/windows/build-portable.ps1 and started on Windows 11 x64: launcher,
+  local API, workbench pages with security headers, and the doctor command.
+  The desktop window, path-picker endpoint, and backup/restore were checked in
+  the previous build with the same launcher and runtime layout. The optional
+  per-user installer and the Inno Setup script were not exercised for this
+  release candidate. If BioSecLab.exe closes or fails, run Start-BioSecLab.cmd
+  from the same folder to see the log.
+- The Windows package does not include OpenSSL or external bioinformatics tools
+  (samtools, bcftools, seqkit, file, gzip). Built-in checks, synthetic demos,
+  artifact intake, workflow import, policy evaluation, and the web workbench
+  work without them. Gate export signing needs OpenSSL; BioSecLab looks in the
+  standard install locations, or set BIOSECLAB_GATE_SIGNING_EXECUTABLE to the
+  full path of openssl.exe.
+- The Podman container backend is Linux only in this release and refuses to
+  start on Windows.
+- The Linux AppImage was tested with APPIMAGE_EXTRACT_AND_RUN=1. Native FUSE
+  mount and KDE Plasma menu integration were not tested interactively.
+- The macOS app bundle is built by packaging/macos/build-app.sh and the
+  GitHub Actions workflows; it was not built or run on macOS hardware during
+  this Windows release check. The Linux AppImage was rebuilt on WSL Ubuntu 24.04
+  and tested with APPIMAGE_EXTRACT_AND_RUN=1 only.
+- Known-advisory dependency scans found no known vulnerable dependencies at
+  scan time. This is not a guarantee that no vulnerabilities exist.
+- The release files are not code-signed. Windows code signing and Apple
+  Developer ID signing/notarization require paid certificates, so the Windows
+  package is unsigned and the macOS app uses only a free ad-hoc signature.
+  Check SHA256SUMS.txt before use.
+
+More documentation
+------------------
+- source/README.md
+- source/docs/packaging.md
+- source/docs/limitations.md
+- source/docs/security/threat-model.md
+- source/SECURITY.md
+- windows\BioSecLab-0.1.0rc1-windows-x64\README-WINDOWS.txt

@@ -1,0 +1,1796 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "pkg:pypi/alembic@1.20.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/alembic/1.20.1/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "83490def1f723413db5096591f7609ac52544805be93849170088ed04f5a2e0b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "alembic",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/alembic@1.20.1",
+      "type": "library",
+      "version": "1.20.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/annotated-doc@0.0.7",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/annotated-doc/0.0.7/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0a30ef8f5322a4173720ae6712dc9a5e58f5a19868f3f167b4b5778db066c2b5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "annotated-doc",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/annotated-doc@0.0.7",
+      "type": "library",
+      "version": "0.0.7"
+    },
+    {
+      "bom-ref": "pkg:pypi/annotated-types@0.8.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/annotated-types/0.8.0/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "13b2beaad985e05e2d6407ee4c4f35590b11f8d693a258a561055cac8f64cab7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "annotated-types",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/annotated-types@0.8.0",
+      "type": "library",
+      "version": "0.8.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/anyio@4.16.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/anyio/4.16.0/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "anyio",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/anyio@4.16.0",
+      "type": "library",
+      "version": "4.16.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/bottle@0.13.5",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/bottle/0.13.5/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1c19bde4f7a8ec51d797cc01686c2f410d7d9cba694b000a1e99d1facf9d548f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "bottle",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/bottle@0.13.5",
+      "type": "library",
+      "version": "0.13.5"
+    },
+    {
+      "bom-ref": "pkg:pypi/cffi@2.1.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/cffi/2.1.1/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT-0"
+          }
+        }
+      ],
+      "name": "cffi",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/cffi@2.1.1",
+      "type": "library",
+      "version": "2.1.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/click@8.5.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/click/8.5.1/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "name": "click",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/click@8.5.1",
+      "type": "library",
+      "version": "8.5.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/clr-loader@0.3.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/clr-loader/0.3.1/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2e073e9aaf49d1ae2f56ecba27987ad5fb68be4bcd9dd34a5bed8f0e4e128366"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "clr-loader",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/clr-loader@0.3.1",
+      "type": "library",
+      "version": "0.3.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/colorama@0.4.6",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/colorama/0.4.6/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "name": "colorama",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/colorama@0.4.6",
+      "type": "library",
+      "version": "0.4.6"
+    },
+    {
+      "bom-ref": "pkg:pypi/fastapi@0.168.3",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/fastapi/0.168.3/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cf94ae7ed632d1aefcd67c57367eef87550e553be913298775648f731fcc6c02"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "fastapi",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/fastapi@0.168.3",
+      "type": "library",
+      "version": "0.168.3"
+    },
+    {
+      "bom-ref": "pkg:pypi/h11@0.16.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/h11/0.16.0/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4e35b956cf45792e4caa5885e69fba00bdbc6ffafbfa020300e549b208ee5ff1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "h11",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/h11@0.16.0",
+      "type": "library",
+      "version": "0.16.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/idna@3.22",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/idna/3.22/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "name": "idna",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/idna@3.22",
+      "type": "library",
+      "version": "3.22"
+    },
+    {
+      "bom-ref": "pkg:pypi/mako@1.4.3",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/mako/1.4.3/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cd6537fe88d5fec315c55c2f8529bc4ce7a9a352ad7db3eeaa6a66e2dd4ec37a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "mako",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/mako@1.4.3",
+      "type": "library",
+      "version": "1.4.3"
+    },
+    {
+      "bom-ref": "pkg:pypi/markdown-it-py@4.4.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/markdown-it-py/4.4.0/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "markdown-it-py",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/markdown-it-py@4.4.0",
+      "type": "library",
+      "version": "4.4.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/markupsafe@3.0.4",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/markupsafe/3.0.4/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "name": "markupsafe",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/markupsafe@3.0.4",
+      "type": "library",
+      "version": "3.0.4"
+    },
+    {
+      "bom-ref": "pkg:pypi/mdurl@0.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/mdurl/0.1.2/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bb413d29f5eea38f31dd4754dd7377d4465116fb207585f97bf925588687c1ba"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "mdurl",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/mdurl@0.1.2",
+      "type": "library",
+      "version": "0.1.2"
+    },
+    {
+      "bom-ref": "pkg:pypi/opentelemetry-api@1.46.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/opentelemetry-api/1.46.2/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8d740299afccbd592fce4e3b37cb48f5f4719ed1ace5415b6e5db9654725ad16"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "opentelemetry-api",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/opentelemetry-api@1.46.2",
+      "type": "library",
+      "version": "1.46.2"
+    },
+    {
+      "bom-ref": "pkg:pypi/proxy-tools@0.1.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/proxy-tools/0.1.0/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ccb3751f529c047e2d8a58440d86b205303cf0fe8146f784d1cbcd94f0a28010"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "proxy-tools",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/proxy-tools@0.1.0",
+      "type": "library",
+      "version": "0.1.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/pycparser@3.12",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pycparser/3.12/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f03387877eab82ce01bbdfd0ba7252ee55a90b1c708d5129e2ce915475cf1db6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "name": "pycparser",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/pycparser@3.12",
+      "type": "library",
+      "version": "3.12"
+    },
+    {
+      "bom-ref": "pkg:pypi/pydantic@2.14.4",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pydantic/2.14.4/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7c19f1d46f8accf55a4617a6116e1ade64840870f397b846a2c53fb9019414ba"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "pydantic",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/pydantic@2.14.4",
+      "type": "library",
+      "version": "2.14.4"
+    },
+    {
+      "bom-ref": "pkg:pypi/pydantic-core@2.50.5",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pydantic-core/2.50.5/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1e740886083ff95530d694e6a3f09ed914bcf92a496d16acd307c6c3484fc36d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "pydantic-core",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/pydantic-core@2.50.5",
+      "type": "library",
+      "version": "2.50.5"
+    },
+    {
+      "bom-ref": "pkg:pypi/pydantic-settings@2.16.4",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pydantic-settings/2.16.4/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "673acf91cd87e608bdebb9fe45796ba643714357299f9484642d5601b145b508"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "pydantic-settings",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/pydantic-settings@2.16.4",
+      "type": "library",
+      "version": "2.16.4"
+    },
+    {
+      "bom-ref": "pkg:pypi/pygments@2.21.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pygments/2.21.0/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        }
+      ],
+      "name": "pygments",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/pygments@2.21.0",
+      "type": "library",
+      "version": "2.21.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/pyobjc-core@13.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pyobjc-core/13.1/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fd73c9020389c325d2045992134a8d89f8f554b46084c8ff36fe05a54bc9996e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "pyobjc-core",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/pyobjc-core@13.1",
+      "type": "library",
+      "version": "13.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/pyobjc-framework-cocoa@13.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pyobjc-framework-cocoa/13.1/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2f373dedbfffc236ed2f6278b45ea5f053940e621a486b2e9f4d23a06b06ba22"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "pyobjc-framework-cocoa",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/pyobjc-framework-cocoa@13.1",
+      "type": "library",
+      "version": "13.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/pyobjc-framework-quartz@13.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pyobjc-framework-quartz/13.1/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "08ac31f4193e8f433cadc53d4e3681cc39021c5846de75424a317e51d20885b1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "pyobjc-framework-quartz",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/pyobjc-framework-quartz@13.1",
+      "type": "library",
+      "version": "13.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/pyobjc-framework-security@13.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pyobjc-framework-security/13.1/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "69e1eeadf65888a12e874290a1fc9d856aa61316fb12ac12586ea71e7eaa1137"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "pyobjc-framework-security",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/pyobjc-framework-security@13.1",
+      "type": "library",
+      "version": "13.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/pyobjc-framework-uniformtypeidentifiers@13.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pyobjc-framework-uniformtypeidentifiers/13.1/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a2d8c9e94528dda9e6b95b1a1fd407c8ce33092b5ed7df869a634cdb82889d1a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "pyobjc-framework-uniformtypeidentifiers",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/pyobjc-framework-uniformtypeidentifiers@13.1",
+      "type": "library",
+      "version": "13.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/pyobjc-framework-webkit@13.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pyobjc-framework-webkit/13.1/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "39b49423b237edf81c08d419095e3c40ca90641c57a88bf00488e52687e4a1f5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "pyobjc-framework-webkit",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/pyobjc-framework-webkit@13.1",
+      "type": "library",
+      "version": "13.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/python-dotenv@1.2.4",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/python-dotenv/1.2.4/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f0d53e69935a851c0dcc78f3ab7aaccd8cabef0b92382b576b824212902873c0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "name": "python-dotenv",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/python-dotenv@1.2.4",
+      "type": "library",
+      "version": "1.2.4"
+    },
+    {
+      "bom-ref": "pkg:pypi/pythonnet@3.2.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pythonnet/3.2.1/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c86e8dd31268f6e0c48fcc4d6030041316d49ed2764a1cb6ea8c37876e07c572"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "pythonnet",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/pythonnet@3.2.1",
+      "type": "library",
+      "version": "3.2.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/pywebview@6.2.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pywebview/6.2.1/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "71b7136752e40824655304d938efb62014218d1a90bd8e87e1cbdb1ce9c466af"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "name": "pywebview",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/pywebview@6.2.1",
+      "type": "library",
+      "version": "6.2.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/rich@15.0.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/rich/15.0.0/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "edd07a4824c6b40189fb7ac9bc4c52536e9780fbbfbddf6f1e2502c31b068c36"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "rich",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/rich@15.0.0",
+      "type": "library",
+      "version": "15.0.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/shellingham@1.5.4",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/shellingham/1.5.4/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8dbca0739d487e5bd35ab3ca4b36e11c4078f3a234bfce294b0a0291363404de"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ],
+      "name": "shellingham",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/shellingham@1.5.4",
+      "type": "library",
+      "version": "1.5.4"
+    },
+    {
+      "bom-ref": "pkg:pypi/sqlalchemy@2.1.10",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/sqlalchemy/2.1.10/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fea5643722303be9cd9a9bb18924fb451046522d3a83d9b1dea118411575b182"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "sqlalchemy",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/sqlalchemy@2.1.10",
+      "type": "library",
+      "version": "2.1.10"
+    },
+    {
+      "bom-ref": "pkg:pypi/starlette@1.11.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/starlette/1.11.2/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1b1fea89bb142be4c71d5f5570ad4f113a418c5909c5bb351a69a041a4cd89dc"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "name": "starlette",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/starlette@1.11.2",
+      "type": "library",
+      "version": "1.11.2"
+    },
+    {
+      "bom-ref": "pkg:pypi/typer@0.29.5",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/typer/0.29.5/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "10a9806f2b03a5579ab2ebce39c5daba9c268b61b1a3e485db040ea0e1342e68"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "typer",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/typer@0.29.5",
+      "type": "library",
+      "version": "0.29.5"
+    },
+    {
+      "bom-ref": "pkg:pypi/typing-extensions@4.16.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/typing-extensions/4.16.0/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "PSF-2.0"
+          }
+        }
+      ],
+      "name": "typing-extensions",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "type": "library",
+      "version": "4.16.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/typing-inspection@0.4.5",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/typing-inspection/0.4.5/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7f16c411e7930dc79596d42ab44672a3fe5f60eb34b781a1647e7872363120c7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "typing-inspection",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/typing-inspection@0.4.5",
+      "type": "library",
+      "version": "0.4.5"
+    },
+    {
+      "bom-ref": "pkg:pypi/uvicorn@0.58.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/uvicorn/0.58.0/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fa388b2da85283ab6fe2d656cff2c5e067c510b10db907ef71b5903deca4c62f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "name": "uvicorn",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "python"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "uv.lock"
+        }
+      ],
+      "purl": "pkg:pypi/uvicorn@0.58.0",
+      "type": "library",
+      "version": "0.58.0"
+    },
+    {
+      "bom-ref": "pkg:npm/react@19.3.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.npmjs.com/package/react"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "react",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "frontend/bun.lock"
+        }
+      ],
+      "purl": "pkg:npm/react@19.3.1",
+      "type": "library",
+      "version": "19.3.1"
+    },
+    {
+      "bom-ref": "pkg:npm/react-dom@19.3.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.npmjs.com/package/react-dom"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "react-dom",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "frontend/bun.lock"
+        }
+      ],
+      "purl": "pkg:npm/react-dom@19.3.1",
+      "type": "library",
+      "version": "19.3.1"
+    },
+    {
+      "bom-ref": "pkg:npm/scheduler@0.28.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://www.npmjs.com/package/scheduler"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "scheduler",
+      "properties": [
+        {
+          "name": "bioseclab:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "bioseclab:lockfile",
+          "value": "frontend/bun.lock"
+        }
+      ],
+      "purl": "pkg:npm/scheduler@0.28.0",
+      "type": "library",
+      "version": "0.28.0"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "pkg:pypi/alembic@1.20.1",
+        "pkg:pypi/annotated-doc@0.0.7",
+        "pkg:pypi/annotated-types@0.8.0",
+        "pkg:pypi/anyio@4.16.0",
+        "pkg:pypi/bottle@0.13.5",
+        "pkg:pypi/cffi@2.1.1",
+        "pkg:pypi/click@8.5.1",
+        "pkg:pypi/clr-loader@0.3.1",
+        "pkg:pypi/colorama@0.4.6",
+        "pkg:pypi/fastapi@0.168.3",
+        "pkg:pypi/h11@0.16.0",
+        "pkg:pypi/idna@3.22",
+        "pkg:pypi/mako@1.4.3",
+        "pkg:pypi/markdown-it-py@4.4.0",
+        "pkg:pypi/markupsafe@3.0.4",
+        "pkg:pypi/mdurl@0.1.2",
+        "pkg:pypi/opentelemetry-api@1.46.2",
+        "pkg:pypi/proxy-tools@0.1.0",
+        "pkg:pypi/pycparser@3.12",
+        "pkg:pypi/pydantic@2.14.4",
+        "pkg:pypi/pydantic-core@2.50.5",
+        "pkg:pypi/pydantic-settings@2.16.4",
+        "pkg:pypi/pygments@2.21.0",
+        "pkg:pypi/pyobjc-core@13.1",
+        "pkg:pypi/pyobjc-framework-cocoa@13.1",
+        "pkg:pypi/pyobjc-framework-quartz@13.1",
+        "pkg:pypi/pyobjc-framework-security@13.1",
+        "pkg:pypi/pyobjc-framework-uniformtypeidentifiers@13.1",
+        "pkg:pypi/pyobjc-framework-webkit@13.1",
+        "pkg:pypi/python-dotenv@1.2.4",
+        "pkg:pypi/pythonnet@3.2.1",
+        "pkg:pypi/pywebview@6.2.1",
+        "pkg:pypi/rich@15.0.0",
+        "pkg:pypi/shellingham@1.5.4",
+        "pkg:pypi/sqlalchemy@2.1.10",
+        "pkg:pypi/starlette@1.11.2",
+        "pkg:pypi/typer@0.29.5",
+        "pkg:pypi/typing-extensions@4.16.0",
+        "pkg:pypi/typing-inspection@0.4.5",
+        "pkg:pypi/uvicorn@0.58.0",
+        "pkg:npm/react@19.3.1",
+        "pkg:npm/react-dom@19.3.1",
+        "pkg:npm/scheduler@0.28.0"
+      ],
+      "ref": "pkg:pypi/bioseclab@0.1.0rc1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/alembic@1.20.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/annotated-doc@0.0.7"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/annotated-types@0.8.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/anyio@4.16.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/bottle@0.13.5"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/cffi@2.1.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/click@8.5.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/clr-loader@0.3.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/colorama@0.4.6"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/fastapi@0.168.3"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/h11@0.16.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/idna@3.22"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/mako@1.4.3"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/markdown-it-py@4.4.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/markupsafe@3.0.4"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/mdurl@0.1.2"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/opentelemetry-api@1.46.2"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/proxy-tools@0.1.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/pycparser@3.12"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/pydantic@2.14.4"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/pydantic-core@2.50.5"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/pydantic-settings@2.16.4"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/pygments@2.21.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/pyobjc-core@13.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/pyobjc-framework-cocoa@13.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/pyobjc-framework-quartz@13.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/pyobjc-framework-security@13.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/pyobjc-framework-uniformtypeidentifiers@13.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/pyobjc-framework-webkit@13.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/python-dotenv@1.2.4"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/pythonnet@3.2.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/pywebview@6.2.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/rich@15.0.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/shellingham@1.5.4"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/sqlalchemy@2.1.10"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/starlette@1.11.2"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/typer@0.29.5"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/typing-extensions@4.16.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/typing-inspection@0.4.5"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/uvicorn@0.58.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/react@19.3.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/react-dom@19.3.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/scheduler@0.28.0"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "pkg:pypi/bioseclab@0.1.0rc1",
+      "description": "Local-first scientific pipeline assurance and testing workbench",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "bioseclab",
+      "properties": [
+        {
+          "name": "bioseclab:sbom-scope",
+          "value": "runtime Python closure + bundled frontend runtime"
+        },
+        {
+          "name": "bioseclab:excludes",
+          "value": "dev/test tools, container base image, OS packages"
+        }
+      ],
+      "purl": "pkg:pypi/bioseclab@0.1.0rc1",
+      "supplier": {
+        "name": "Kjell Conaert"
+      },
+      "type": "application",
+      "version": "0.1.0rc1"
+    },
+    "tools": [
+      {
+        "name": "scripts/generate_sbom.py",
+        "vendor": "BioSecLab",
+        "version": "0.1.0rc1"
+      }
+    ]
+  },
+  "specVersion": "1.5",
+  "version": 1
+}
