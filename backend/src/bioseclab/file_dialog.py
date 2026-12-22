@@ -56,15 +56,16 @@ def select_path(kind: PickerKind) -> str | None:
 def _select_windows(kind: PickerKind, title: str) -> str | None:  # pragma: no cover - GUI
     import ctypes
 
-    ole32: Any = ctypes.windll.ole32
-    shell32: Any = ctypes.windll.shell32
-    user32: Any = ctypes.windll.user32
+    windll: Any = getattr(ctypes, "windll")
+    ole32: Any = windll.ole32
+    shell32: Any = windll.shell32
+    user32: Any = windll.user32
     initialized = ole32.CoInitializeEx(None, 0x2) in (0, 1)  # COINIT_APARTMENTTHREADED
     try:
         owner = int(user32.GetForegroundWindow() or 0)
         if kind == "directory":
             return _select_windows_directory(shell32, ole32, owner, title)
-        return _select_windows_file(ctypes.windll.comdlg32, owner, title)
+        return _select_windows_file(windll.comdlg32, owner, title)
     finally:
         if initialized:
             ole32.CoUninitialize()
