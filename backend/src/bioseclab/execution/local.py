@@ -111,13 +111,24 @@ class LocalSubprocessBackend:
                 raise ValueError(f"Allow-listed executable was not found: {token}")
             self._allowed[token] = resolved
             self._allowed[str(resolved)] = resolved
+
             # Allow adapters that request a tool by its plain name (for example
             # "seqkit") to use an executable that was allow-listed by path.
-            alias = resolved.name
-            if alias.lower().endswith(".exe"):
-                alias = alias[:-4]
-            if alias:
+            # Register aliases from both the original token and the resolved
+            # executable, because symlinks on Linux can change the basename
+            # (for example .venv/bin/python -> python3.13).
+            aliases: set[str] = set()
+            for name in (Path(token).name, resolved.name):
+                if not name:
+                    continue
+                aliases.add(name)
+                if name.lower().endswith(".exe"):
+                    stripped = name[:-4]
+                    if stripped:
+                        aliases.add(stripped)
+            for alias in aliases:
                 self._allowed.setdefault(alias, resolved)
+
         self._workspace_root = workspace_root
         self._redactor = redactor or SecretRedactor()
 
