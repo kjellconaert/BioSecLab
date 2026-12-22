@@ -276,8 +276,7 @@ function WorkflowsList({ onNavigate }: { onNavigate: (path: string) => void }) {
               page={currentPage}
               pageCount={pageCount}
               total={filtered.length}
-              onPageChange={(next) =>
-                setPage(Math.min(Math.max(1, next), Math.max(1, pageCount)))}
+              onPageChange={(next) => setPage(Math.min(Math.max(1, next), Math.max(1, pageCount)))}
             />
           </>
         )}

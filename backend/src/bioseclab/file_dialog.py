@@ -56,7 +56,7 @@ def select_path(kind: PickerKind) -> str | None:
 def _select_windows(kind: PickerKind, title: str) -> str | None:  # pragma: no cover - GUI
     import ctypes
 
-    windll: Any = getattr(ctypes, "windll")
+    windll: Any = ctypes.windll  # type: ignore[attr-defined]
     ole32: Any = windll.ole32
     shell32: Any = windll.shell32
     user32: Any = windll.user32
