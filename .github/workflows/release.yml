@@ -18,7 +18,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+          fetch-tags: true
 
       - name: Set up Python 3.13
         uses: actions/setup-python@v5
@@ -66,7 +70,11 @@ jobs:
     needs: verify
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+          fetch-tags: true
 
       - name: Set up Python 3.13
         uses: actions/setup-python@v5
@@ -109,7 +117,11 @@ jobs:
             arch: x86_64
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+          fetch-tags: true
 
       - name: Set up uv
         uses: astral-sh/setup-uv@v6
@@ -124,6 +136,9 @@ jobs:
 
       - name: Build app bundle and disk image
         run: bash packaging/macos/build-app.sh --output-dir staging
+
+      - name: Extract built app bundle
+        run: ditto -x -k staging/BioSecLab-*.zip staging/
 
       - name: Validate the app bundle
         run: |
@@ -165,7 +180,11 @@ jobs:
     needs: verify
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+          fetch-tags: true
 
       - name: Set up uv
         uses: astral-sh/setup-uv@v6
@@ -214,7 +233,11 @@ jobs:
       contents: write
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+          fetch-tags: true
 
       - name: Download build artifacts
         uses: actions/download-artifact@v4
