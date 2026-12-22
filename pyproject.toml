@@ -1,0 +1,73 @@
+[project]
+name = "bioseclab"
+version = "0.1.0rc1"
+description = "Local-first scientific pipeline assurance and testing workbench"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Kjell Conaert" }]
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "alembic>=1.14",
+    "fastapi>=0.115",
+    "pydantic>=2.10",
+    "pydantic-settings>=2.7",
+    "pywebview>=6.0 ; sys_platform == 'darwin' or sys_platform == 'win32'",
+    "sqlalchemy>=2.0.36",
+    "typer>=0.15",
+    "uvicorn>=0.34",
+]
+
+[project.scripts]
+bioseclab = "bioseclab.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+exclude = [
+    "/.git",
+    "/.venv",
+    "/data",
+    "/dist",
+    "/release",
+    "/frontend/node_modules",
+    "/frontend/dist",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend/src/bioseclab"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"alembic.ini" = "bioseclab/_bundled/alembic.ini"
+"migrations" = "bioseclab/_bundled/migrations"
+"tests/fixtures/labrange" = "bioseclab/_bundled/labrange"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28",
+    "mypy>=1.14",
+    "pytest>=8.3",
+    "ruff>=0.9",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["backend/src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.13"
+mypy_path = "backend/src"
+strict = true
+warn_unreachable = true
+plugins = ["pydantic.mypy"]
+packages = ["bioseclab"]
